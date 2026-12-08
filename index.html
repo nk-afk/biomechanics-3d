@@ -8,21 +8,21 @@
 <link rel="stylesheet" href="design-system/components.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="app.css?v=78">
+<link rel="stylesheet" href="app.css?v=81">
 <script src="design-system/format.js"></script>
 <script src="design-system/dropdown.js"></script>
 <script src="design-system/overlay.js"></script>
 <script src="design-system/table.js"></script>
 <script src="design-system/toast.js"></script>
-<script src="data.js?v=78"></script>
-<script src="common.js?v=78"></script>
-<script src="charts.js?v=78"></script>
+<script src="data.js?v=81"></script>
+<script src="common.js?v=81"></script>
+<script src="charts.js?v=81"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script src="skeleton.js?v=78"></script>
-<script src="body3d.js?v=78"></script>
-<script src="clips.js?v=78"></script>
-<script src="findings.js?v=78"></script>
-<script src="attention.js?v=78"></script>
+<script src="skeleton.js?v=81"></script>
+<script src="body3d.js?v=81"></script>
+<script src="clips.js?v=81"></script>
+<script src="findings.js?v=81"></script>
+<script src="attention.js?v=81"></script>
 </head>
 <body>
 <div class="app">
@@ -45,60 +45,58 @@
     </header>
 
     <div class="page-head">
-      <div class="ph-row"><h1 class="ph-title" id="title"></h1></div>
+      <div class="ph-row"><h1 class="ph-title" id="title"></h1>
+        <div class="ph-actions"><a class="btn sm" href="players.html"><i class="ph ph-user"></i>All players</a></div></div>
       <span class="ph-sub" id="pageSub"></span>
     </div>
 
-    <!-- 1 · The session at a glance -->
+    <!-- The team view: how the group is doing and what the staff should do. Individuals live on Players. -->
+
+    <!-- 1 · The squad at a glance -->
     <section class="page-section">
       <div class="card glance">
-        <div class="kpis" id="kpis"></div>
+        <div class="sq-glance">
+          <div class="kpis" id="kpis"></div>
+          <div class="sq-ready" id="ready"></div>
+        </div>
         <div class="glance-cond" id="cond"></div>
       </div>
     </section>
 
-    <!-- 2 · Who needs a look: one row per player, his one headline, what to do; the rest is on his page -->
+    <!-- 2 · For the staff: what each coach should look at, and the next session -->
     <section class="page-section">
-      <div class="sec-head"><h2 class="sec-title">Needs a look</h2><span class="soft" id="naNote"></span></div>
-      <div class="card fl-list" id="naList"></div>
-      <div class="fl-calm" id="calm"></div>
-    </section>
-
-    <!-- 3 · The nets -->
-    <section class="page-section">
-      <div class="sec-head"><h2 class="sec-title">The nets</h2><span class="soft">Bowlers stayed in their net; batters P01–P06 rotated through all three</span></div>
-      <div class="grid" id="nets"></div>
-    </section>
-
-    <!-- 4 · Whole squad -->
-    <section class="page-section" id="squadSection">
-      <div class="sec-head"><h2 class="sec-title">All players</h2><span class="soft">Today, and against each player's own camp range</span></div>
-      <div class="filter-bar">
-        <div class="fchips" role="group" aria-label="Role" id="roleChips"></div>
-        <span class="fb-sep"></span>
-        <div class="fchips" role="group" aria-label="Status" id="statusChips"></div>
-        <div class="fb-end"><span id="resultCount"></span><button class="fb-clear" type="button" id="clearBtn" hidden>Clear filters</button></div>
+      <div class="sec-head"><h2 class="sec-title">For the staff</h2><span class="soft" id="staffNote"></span></div>
+      <div class="grid">
+        <div class="card span-8 sq-staff" id="staff"></div>
+        <div class="card span-4 stack" id="next"></div>
       </div>
+    </section>
+
+    <!-- 3 · Across the squad: patterns shared by several players, or ruled out -->
+    <section class="page-section">
+      <div class="sec-head"><h2 class="sec-title">Across the squad</h2><span class="soft">Is it one player, or the group? Group patterns are fixed in training, one player's in his own work</span></div>
+      <div class="grid" id="patterns"></div>
+    </section>
+
+    <!-- 4 · How each unit did today, against the camp -->
+    <section class="page-section">
+      <div class="sec-head"><h2 class="sec-title">How the units did</h2><span class="soft" id="unitNote"></span></div>
+      <div class="grid" id="units"></div>
+    </section>
+
+    <!-- 5 · The session plan, block by block -->
+    <section class="page-section">
+      <div class="sec-head"><h2 class="sec-title">The session plan, block by block</h2><span class="soft">Every bowler, all three nets</span></div>
       <div class="table-wrap">
-        <table class="dtable" data-sortable id="squadTable">
-          <thead><tr>
-            <th class="sortable">Player</th>
-            <th>Net</th>
-            <th class="sortable num">Balls</th>
-            <th class="num">Today</th>
-            <th class="sortable num">False shots</th>
-            <th>Action / technique</th>
-            <th class="sortable num">Bowling load 7:28</th>
-            <th>Running</th>
-            <th class="sortable">Status</th>
-            <th class="col-act"></th>
-          </tr></thead>
+        <table class="dtable" id="blocks">
+          <thead><tr><th>Block</th><th>What it tested</th><th class="num">Balls</th><th class="num">Pace, quicks</th><th class="num">Good length</th><th class="num">Full or yorker</th><th class="num">False shots drawn</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
     </section>
+
   </main>
 </div>
-<script src="squad.js?v=78"></script>
+<script src="squad.js?v=81"></script>
 </body>
 </html>

@@ -570,3 +570,52 @@ svg.rc-wagon{max-width:300px;margin:0 auto}
 .pl-focus{margin-bottom:var(--group-gap)}
 .pl-focus .fl-calm{margin-top:0}
 .mr-out{color:var(--status-review);font-weight:var(--weight-semibold)}   /* red words, no badge: the badge is kept for his headline */
+
+/* ---- Squad · the team view · NEW COMPONENTS (.sq-*) — propose for the design system ----------------
+   Readiness bar (red only for "outside"), staff review list grouped by who acts, "one player or the
+   group?" pattern cards, unit metric tiles. Charts: one highlight in accent, the rest --bar-base. */
+.sq-glance{display:flex;flex-direction:column;gap:var(--stack-gap);flex:1;min-width:0}
+.sq-ready{display:flex;flex-direction:column;gap:var(--label-gap);max-width:560px}
+.sq-bar{max-width:560px}
+.sq-normal{--c:var(--text-faint);background:var(--c)}       /* .stackbar segments take their colour from --c */
+.sq-watch{--c:var(--text-muted);background:var(--c)}
+.sq-outside{--c:var(--status-review);background:var(--c)}
+.sq-bar>span + span{border-left:2px solid var(--bg-surface)}
+.sq-legend{display:flex;flex-wrap:wrap;gap:var(--space-4);font-size:var(--text-sm);color:var(--text-muted)}
+.sq-legend span{display:inline-flex;align-items:center;gap:var(--tight-gap)}
+.sq-legend i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.sq-legend b{color:var(--text-strong);font-weight:var(--weight-semibold)}
+.sq-staff{display:flex;flex-direction:column}
+.sq-group + .sq-group{border-top:1px solid var(--separator);margin-top:var(--space-3);padding-top:var(--space-3)}
+.sq-ghead{display:flex;align-items:center;gap:var(--label-gap);margin-bottom:var(--tight-gap)}
+.sq-ghead .ph{color:var(--text-soft);font-size:var(--icon-md)}
+.sq-ghead .soft{font-size:var(--text-xs)}
+.sq-do{display:flex;align-items:center;gap:var(--tight-gap);margin-top:var(--tight-gap);font-size:var(--text-xs);color:var(--text-muted)}
+.sq-do .ph{color:var(--text-soft)}
+.sq-none{margin:0;padding:var(--space-2) 0}
+.sq-pattern{min-width:0}
+.sq-pattern .card-title{margin:0}
+.sq-head{display:flex;flex-direction:column;gap:var(--tight-gap)}
+.sq-scope{display:inline-flex;align-items:center;gap:var(--tight-gap);font-size:var(--text-xs);color:var(--text-soft)}
+.sq-mini{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+.sq-mini th{padding:0 0 var(--tight-gap);font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft);text-align:left}
+.sq-mini .sq-sub th{font-weight:var(--weight-regular,400);letter-spacing:0;text-transform:none;font-size:var(--text-xs)}
+.sq-mini td{padding:var(--tight-gap) 0;color:var(--text-muted);border-top:1px solid var(--separator)}
+.sq-mini .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sq-mini tr.on td{color:var(--text-strong);font-weight:var(--weight-semibold)}
+.sq-stats .stat{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:var(--space-3);padding:var(--tight-gap) 0}
+.sq-stats .stat-label{font-size:var(--text-sm)}
+.sq-stats .stat-value{font-size:var(--text-sm);font-variant-numeric:tabular-nums;color:var(--text)}
+.sq-fill{background:var(--bar-base)}
+.sq-fill.on{background:var(--accent)}
+.sq-track{position:relative;overflow:visible}
+.sq-mark{position:absolute;top:calc(var(--tight-gap) * -1);bottom:calc(var(--tight-gap) * -1);width:2px;margin-left:-1px;background:var(--text-muted)}
+.sq-so{margin:0;font-size:var(--text-sm);color:var(--text);line-height:var(--leading-snug)}
+.sq-who{display:inline-flex;align-items:center;gap:var(--tight-gap);margin-top:auto;font-size:var(--text-xs);color:var(--text-muted)}
+.sq-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-3)}
+.sq-metric{display:flex;flex-direction:column;gap:var(--tight-gap);min-width:0}
+.sq-mk{font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft)}
+.sq-mv{display:flex;align-items:baseline;gap:var(--tight-gap);font-size:var(--text-sm);color:var(--text-muted)}
+.sq-mv b{font-size:var(--text-xl);font-weight:var(--weight-bold);color:var(--text-strong);font-variant-numeric:tabular-nums}
+.sq-mv .sparkline{margin-left:var(--space-2);align-self:flex-end}
+.sq-ms{font-size:var(--text-xs);color:var(--text-soft)}
