@@ -77,7 +77,7 @@ window.BioProfile = (function () {
       if (r.last12 !== null && r.last12 !== undefined) { vals.push(r.last12); lab.push('N04 · last 12'); cls.push(r.last12 < r.range[0] || r.last12 > r.range[1] ? 'out' : 't-stock'); }
       var lv = r.level;
       return '<button class="card span-6 pf-trend" type="button" data-key="' + d.key + '">' +
-        '<div class="chart-head"><span class="eyebrow">' + d.label + '<span class="chart-unit">' + d.unit + (d.testing ? ' · in testing' : '') + '</span></span>' + (lv !== 'normal' ? U.dot(lv) : '') + '</div>' +
+        '<div class="chart-head"><span class="eyebrow">' + d.label + '<span class="chart-unit">' + d.unit + '</span></span>' + (lv !== 'normal' ? U.dot(lv) : '') + '</div>' +
         '<div class="pf-now"><b>' + val(r.current, d.unit, d.dp) + '</b><span class="soft">N04 session' + (r.last12 !== null && r.last12 !== undefined ? ' · last 12: ' + val(r.last12, d.unit, d.dp) : '') + ' · camp range ' + U.rangeText(r.range, d.unit, d.dp) + '</span></div>' +
         Ch.points({ values: vals, labels: lab, cls: cls, range: r.range, unit: d.unit, dp: d.dp, big: true, height: 110,
           axis: lab.map(function (t, i) { return { at: i, text: i % 3 === 0 || i >= lab.length - 1 ? t.replace('N04 · last 12', 'L12') : '' }; }) }) +
@@ -114,7 +114,7 @@ window.BioProfile = (function () {
           '<div class="kpi"><div class="kpi-num">' + Math.round(B.mean(faced)) + '</div><div class="kpi-label">Camp average</div></div></div></div>';
     }
     var runCard = '<div class="card span-8"><div class="chart-head"><span class="eyebrow">Running distance per session<span class="chart-unit">km</span></span><span class="soft">Match simulations run longer</span></div>' + runChart + '</div>' +
-      '<div class="card span-4 stack"><span class="eyebrow">Running load · N04 ' + U.testing() + '</span><div class="kpis kpis-2x2">' +
+      '<div class="card span-4 stack"><span class="eyebrow">Running load · N04</span><div class="kpis kpis-2x2">' +
         '<div class="kpi"><div class="kpi-num">' + F.num(run.distance) + '</div><div class="kpi-label">Distance, m</div></div>' +
         '<div class="kpi"><div class="kpi-num">' + run.hsr + '</div><div class="kpi-label">High-speed, m</div></div>' +
         '<div class="kpi"><div class="kpi-num">' + run.sprints + '</div><div class="kpi-label">Sprints</div></div>' +

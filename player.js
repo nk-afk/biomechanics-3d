@@ -89,7 +89,7 @@
     momRows.innerHTML = here.length ? here.map(function (r) {
       var d = r.def, v = r.events[st.i], lv = hero.levelOf(r);
       return '<button class="mrow' + (d.key === st.key ? ' active' : '') + '" type="button" data-key="' + d.key + '">' +
-        '<span class="mr-top"><span class="mr-name">' + d.label + (d.testing ? ' ' + U.testing() : '') + '</span><span class="mr-val">' + val(v, d.unit, d.dp) + '</span></span>' +
+        '<span class="mr-top"><span class="mr-name">' + d.label + '</span><span class="mr-val">' + val(v, d.unit, d.dp) + '</span></span>' +
         U.rangeBar(v, r.range, r.events.filter(function (x) { return x !== null; }), lv) +
         '<span class="mr-foot"><span>Camp range ' + rangeText(r.range, d.unit, d.dp) + '</span>' +
           (lv === 'outside' ? '<span class="mr-out">Outside his range</span>' : '<span>' + signed(Math.round((v - r.usual) * 10) / 10, d.unit, d.dp) + ' vs usual</span>') + '</span></button>';

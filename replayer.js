@@ -136,7 +136,7 @@ window.BioReplay = (function () {
       if (foot) note.innerHTML = '<i class="ph ph-video-camera"></i><span>Real footage from a ' + FOOT.kind.toLowerCase() + ' on ' + MeridianFormat.date(FOOT.recorded) +
         ' (' + FOOT.bowler.toLowerCase() + ', over ' + clip.over + ' · ball ' + clip.ball + '), standing in for this ball. The numbers are still sample data until ' +
         st.pl.name + '’s own sessions are filmed. Only release is marked from the frames; the other moments are estimated. ' +
-        (window.BIO_POSES ? 'The 3D body on the right is reconstructed from the clip, frame by frame (MediaPipe, one camera, in testing).' : '') + '</span>';
+        (window.BIO_POSES ? 'The 3D body on the right is reconstructed from the clip, frame by frame (MediaPipe, one camera).' : '') + '</span>';
     }
     function useViewFor(key) { st.view = K.viewFor(st.area, key); }
     function changed() { lastMoment = null; if (ctx.onChange) ctx.onChange(st); }

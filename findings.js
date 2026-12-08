@@ -267,7 +267,7 @@ window.BioFindings = (function () {
               { i: 7, cells: ['0:41:28', 'P07', 'Edge, keeper or slip zone', 'Back-foot defence, good, corridor'] },
               { i: 12, cells: ['0:46:11', 'P09', 'Edge, keeper or slip zone', 'Flick, good, stumps'] },
               { i: 44, cells: ['1:34:49', 'P12', 'Bowled or LBW line', 'Lofted drive, good, stumps'] }]), 'Select one to play it.') +
-            block('Shots ' + U.testing(), [], table(['Shot', 'Balls', 'In control', 'False'],
+            block('Shots', [], table(['Shot', 'Balls', 'In control', 'False'],
               [['Lofted drive', 10, 9, 1], ['Back-foot defence', 9, 8, 1], ['Forward defence', 8, 5, 3], ['Cover drive', 4, 3, 1], ['Leave', 4, 0, 0], ['On drive', 3, 3, 0], ['Back-foot punch', 2, 2, 0],
                ['Pull', 2, 2, 0], ['Sweep', 2, 1, 1], ['Sway / duck', 1, 0, 0], ['Dab to third', 1, 1, 0], ['Flick', 1, 0, 1], ['Straight drive', 1, 1, 0]], { num: [1, 2, 3] })) + '</div>';
         } },
@@ -356,7 +356,7 @@ window.BioFindings = (function () {
         a: 'Possibly. Against right-arm pace angled across him, his front foot lands across the line, his head drifts to the off side and his bat comes across the line. All 4 of his false shots against pace came on that ball.',
         insight: 'Right-arm pace from over the wicket angles the ball across a left-hander. On those balls his front foot lands across the line instead of towards the ball (1). His head follows it to the off side (2), so at contact it is behind his front knee with less weight forward (3). From there the bat has to come across the line to reach the ball (4). A bat moving across the line has a smaller window to meet the ball, which is when edges and play-and-misses happen.',
         coach: 'The pattern shows on one ball type only. On the other pace balls he played, including everything from left-arm pace, his front foot and head stay on line. Whether this is a fault or a deliberate way of covering off stump is a coaching call.',
-        limits: '14 balls in one session. The measures are in testing against the batting coach’s own reads of the same clips.',
+        limits: '14 balls in one session. The measures are still being checked against the batting coach’s own reads of the same clips.',
         confirm: 'Two overs of right-arm pace from over the wicket, full and on fourth stump, in the next nets. If his front foot keeps landing more than 9 cm across and his head drifts more than 5 cm, the pattern holds beyond one session.',
         foot: 'Ball angled across him: right-arm pace, full or good length, on the stumps or 11.5–40 cm outside his off stump. Other pace: everything else from pace that he played.',
         clip: { area: 'batting', i: 12, key: 'foot_across' },
@@ -485,7 +485,7 @@ window.BioFindings = (function () {
     var lv = LEVEL[s.level] || LEVEL.normal;
     return '<article class="rpt" data-section="' + s.id + '">' +
       '<header class="rpt-head"><div class="rpt-q"><span class="eyebrow">' + (s.no ? s.no + ' · ' : '') + s.tab + '</span><h3 class="rpt-title">' + s.q + '</h3></div>' +
-        '<div class="rpt-tags">' + (s.testing ? U.testing() : '') + U.tag(s.level, { quiet: true }) + '</div></header>' +
+        '<div class="rpt-tags">' + U.tag(s.level, { quiet: true }) + '</div></header>' +
       '<p class="rpt-answer">' + s.a + '</p>' +
       s.body(ctx || {}) +
       (s.clips ? '<div class="rpt-block"><div class="rpt-bhead"><span class="eyebrow">Clips</span><span class="soft">open at the moment in the synced video</span></div><div class="grid rpt-clips">' +

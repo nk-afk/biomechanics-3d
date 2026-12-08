@@ -44,7 +44,7 @@ window.BioKino = (function () {
       '<div class="kino" style="--kino-n:' + phases.length + '">' + tiles + '</div>' +
       (clip ? '<p class="rp-note"><i class="ph ph-images"></i><span>Top row: the real clip at each phase (over ' + clip.over + ' · ball ' + clip.ball +
         ', standing in for this ball; only release is marked from the frames). ' +
-        (real ? 'Middle row: the 3D body reconstructed from that frame (MediaPipe pose, one camera, in testing). Numbers: sample data for this ball.'
+        (real ? 'Middle row: the 3D body reconstructed from that frame (MediaPipe pose, one camera). Numbers: sample data for this ball.'
               : 'Bottom row: his figure and numbers for this ball, still sample data.') + '</span></p>' : '');
 
     // draw each figure, then crop the viewBox to the body so it fills its tile

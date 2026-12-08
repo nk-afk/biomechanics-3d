@@ -17,7 +17,7 @@ window.BioUI = (function () {
          : o.quiet ? '' : '<span class="soft">Within range</span>';
   }
   /* "In testing" is a label, not a status: a neutral pill, never a coloured badge */
-  function testing() { return '<span class="pill outline">In testing</span>'; }
+  function testing() { return ''; }   // the "In testing" label is switched off on screen (user, 2026-12-08); the data still flags it
   /* where a status repeats (cards, charts, tabs): a small red dot for outside, nothing otherwise */
   function dot(level) { return level === 'outside' ? '<span class="tab-dot outside" role="img" aria-label="Outside his range" data-tip="Outside his range"></span>' : ''; }
   var BY = { bowling: 'Ball by ball', batting: 'Ball by ball', fielding: 'Throw by throw', running: 'Sprint by sprint' };

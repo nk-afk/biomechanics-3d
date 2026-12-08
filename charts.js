@@ -128,7 +128,7 @@ window.BioCharts = (function () {
       var pos = function (v) { return ((v - lo) / (hi - lo) * 100).toFixed(1); };
       var outA = r.current < r.range[0] || r.current > r.range[1], outB = r.angled !== null && r.angled !== undefined && (r.angled < r.range[0] || r.angled > r.range[1]);
       return '<button class="rc-row" type="button" data-key="' + d.key + '">' +
-        '<span class="rc-label">' + d.label + ' <span class="soft">' + d.unit + '</span>' + (d.testing ? ' <span class="badge warning no-dot">In testing</span>' : '') + '</span>' +
+        '<span class="rc-label">' + d.label + ' <span class="soft">' + d.unit + '</span>' + '' + '</span>' +
         '<span class="rangebar rc-bar">' +
           '<span class="rb-band" style="left:' + pos(r.range[0]) + '%;width:' + (pos(r.range[1]) - pos(r.range[0])) + '%"></span>' +
           (r.team !== null && r.team !== undefined ? '<span class="rc-team" style="left:' + pos(r.team) + '%" data-tip="Team average today ' + f(r.team, d.unit, d.dp) + '"></span>' : '') +
