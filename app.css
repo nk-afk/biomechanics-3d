@@ -1,0 +1,572 @@
+/* ============================================================================
+   Cricket biomechanics · page styles
+   Built only from design-system tokens (AGENTS.md §4). Anything marked
+   NEW COMPONENT should be proposed for the design system (§6.5).
+   ============================================================================ */
+
+/* Page layout ------------------------------------------------------------ */
+.sample-note{margin-bottom:var(--grid-gap)}
+.col{display:flex;flex-direction:column;gap:var(--grid-gap);min-width:0}
+.sec-head{display:flex;align-items:baseline;gap:var(--space-3);margin-bottom:var(--space-4)}
+.sec-title{margin:0;font-size:var(--text-lg);font-weight:var(--weight-bold);color:var(--text)}
+
+/* KPI group in a narrow card: two per row (variant of .kpis) */
+.kpis.kpis-2x2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5) var(--space-4)}
+.sess-note{font-size:var(--text-sm);line-height:var(--leading-normal)}
+
+/* NEW COMPONENT: attention row — propose for the design system -------------
+   A clickable flag row: player · what moved (coach words) · area + since ·
+   trend over recent sessions · status. Composes .list-row, .avatar, .chip,
+   .sparkline and .badge; only the grid that lines the columns up is new.  */
+.na-list{display:flex;flex-direction:column}
+.na-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto 128px auto;align-items:center;
+  gap:var(--space-4);text-decoration:none;color:inherit;padding:var(--space-3)}
+.na-row + .na-row{border-top:1px solid var(--separator);border-top-left-radius:0;border-top-right-radius:0}
+.na-row .row-title{display:flex;align-items:center;gap:var(--label-gap)}
+.na-row .row-sub{margin-top:var(--tight-gap);line-height:var(--leading-snug)}
+.na-what{color:var(--text-muted);font-weight:var(--weight-medium)}
+.na-meta{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--label-gap)}
+.na-trend{display:flex;flex-direction:column;align-items:flex-end;gap:var(--tight-gap)}
+.na-trend .soft{font-size:var(--text-xs);white-space:nowrap}
+.na-row .badge{justify-self:start}
+.na-row:focus-visible,.area-row:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+/* By-area rows: clickable, filter the squad table */
+.area-list{display:flex;flex-direction:column}
+.area-row{text-decoration:none;color:inherit;padding:var(--space-2) var(--space-3)}
+.area-row .avatar{border-radius:var(--radius-sm);color:var(--text-muted)}
+.area-row .avatar i{font-size:var(--icon-md)}
+.area-counts{display:flex;gap:var(--tight-gap)}
+
+/* Squad table: area columns are fixed-width so the badges line up */
+.dtable th.col-area{width:112px}
+.dtable td .soft{color:var(--text-soft)}
+.dtable tr.absent .pc-name{color:var(--text-muted)}
+
+/* ============================================================================
+   Player view
+   ============================================================================ */
+.area-ic{border-radius:var(--radius-sm);color:var(--text-muted)}
+.area-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--grid-gap)}
+.area-bar .tabs{flex:1}
+.page-head .ph-actions .num{font-size:var(--text-sm);min-width:52px;text-align:center}
+
+/* NEW COMPONENT: measure tile — propose for the design system ---------------
+   One measure against the player's own normal: moment · name · value ·
+   difference from usual · range bar · normal range + 6-session trend.
+   A button: selecting it drives the ball-by-ball chart (.active = selected). */
+.mtile{appearance:none;border:0;font:inherit;text-align:left;cursor:pointer;color:inherit;
+  display:flex;flex-direction:column;gap:var(--label-gap);padding:var(--card-pad);
+  background:var(--bg-surface);border-radius:var(--radius-md);
+  transition:background var(--dur-fast) var(--ease)}
+.mtile:hover{background:var(--state-hover-subtle)}
+.mtile.active{background:var(--state-selected)}
+.mtile:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.mt-top{display:flex;align-items:center;justify-content:space-between;gap:var(--label-gap);min-height:22px}
+.mt-label{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text)}
+.mt-val{display:flex;align-items:baseline;gap:var(--label-gap)}
+.mt-num{font-size:var(--text-2xl);font-weight:var(--weight-bold);line-height:var(--leading-tight);color:var(--text-strong);font-variant-numeric:tabular-nums}
+.mt-diff{font-size:var(--text-xs);color:var(--text-soft);font-variant-numeric:tabular-nums}
+.mt-diff.outside{color:var(--status-review)}
+.mt-diff.watch{color:var(--status-partial)}
+.mt-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--label-gap);font-size:var(--text-xs);color:var(--text-soft)}
+
+/* NEW COMPONENT: range bar — propose for the design system ------------------
+   Track · the player's normal range as a shaded band · this session as a dot
+   in its status colour. Positions are data, set inline (left / width in %).  */
+.rangebar{position:relative;height:12px;margin:var(--tight-gap) 0}
+.rangebar::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;transform:translateY(-50%);border-radius:var(--radius-pill);background:var(--track)}
+.rb-band{position:absolute;top:2px;bottom:2px;border-radius:var(--radius-pill);
+  background:color-mix(in srgb,var(--status-plan) 22%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--status-plan) 45%,transparent)}
+.rb-dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);z-index:var(--z-raised);
+  background:var(--status-plan);box-shadow:0 0 0 2px var(--bg-surface)}
+.mtile:hover .rb-dot{box-shadow:0 0 0 2px var(--state-hover-subtle)}
+.mtile.active .rb-dot{box-shadow:0 0 0 2px var(--state-selected)}
+.rb-dot.watch{background:var(--status-partial)}
+.rb-dot.outside{background:var(--status-review)}
+
+/* NEW COMPONENT: ball plot — propose for the design system -------------------
+   One dot per delivery / ball / throw / sprint, height = value, over the
+   player's normal band (same look as .lc-band). Dots outside the band turn
+   status red. No y-axis: the band edges carry the only values (charts rule). */
+.ballplot{position:relative;height:150px;margin:var(--space-2) 40px 0 0}
+.bp-band{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--status-plan) 12%,transparent);
+  border-top:1px dashed color-mix(in srgb,var(--status-plan) 55%,transparent);
+  border-bottom:1px dashed color-mix(in srgb,var(--status-plan) 55%,transparent)}
+.bp-edge{position:absolute;left:100%;margin-left:var(--label-gap);transform:translateY(50%);
+  font-size:var(--text-xs);color:var(--text-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bp-edge.low{transform:translateY(50%)}
+.bp-sep{position:absolute;top:0;bottom:0;width:1px;background:var(--separator)}
+.bp-dot{appearance:none;border:0;padding:0;cursor:pointer;position:absolute;z-index:var(--z-raised);
+  width:10px;height:10px;border-radius:50%;transform:translate(-50%,50%);
+  background:var(--text-faint);transition:transform var(--dur-fast) var(--ease)}
+.bp-dot:hover{transform:translate(-50%,50%) scale(1.4);background:var(--text)}
+.bp-dot.out{background:var(--status-review)}
+.bp-dot:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.bp-axis{position:relative;height:16px;margin:var(--space-3) 40px 0 0}
+.bp-axis span{position:absolute;transform:translateX(-50%);font-size:var(--text-xs);color:var(--text-soft);white-space:nowrap}
+
+/* Review rows as links (replays) */
+.rr-link{text-decoration:none;color:inherit;cursor:pointer;transition:background var(--dur-fast) var(--ease)}
+.rr-link:hover{background:var(--state-hover-subtle)}
+.rr-link:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.rr-fig{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-soft)}
+
+/* All measures table */
+.all-wrap{margin-top:var(--stack-gap)}
+.dtable.measures tr.grp td{height:auto;padding-top:var(--space-4);padding-bottom:var(--space-2);border-bottom:1px solid var(--separator)}
+.dtable.measures tr.grp:hover{background:none}
+.dtable.measures .m-name{color:var(--text)}
+.dtable.measures i.ph-info{vertical-align:-2px}
+.chart-head.all-head{align-items:center;margin-bottom:0}
+/* the measure currently shown in the ball-by-ball chart (selected = #1F1F1F, never blue) */
+.dtable.measures tbody tr.charted{background:var(--state-selected)}
+
+/* ============================================================================
+   Replay
+   ============================================================================ */
+.replay-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:var(--control-h-sm)}
+.bp-dot.current{transform:translate(-50%,50%) scale(1.35);box-shadow:0 0 0 2px var(--bg-surface),0 0 0 4px var(--accent)}
+
+/* NEW COMPONENT: skeleton replay — propose for the design system ------------
+   An SVG overlay inside the design-system .clip-player stage. Today it draws
+   a stick figure from measures; with footage it sits on top of the <video>.
+   Bones in text colour, far limbs faint, the selected measure in accent,
+   the player's usual pose as a dashed ghost, labels as elevated pills.     */
+.rp-slot .cp-big{display:none}          /* the bar's play button is enough; keep the figure or bowler clear */
+.rp-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rp-bone{fill:none;stroke:var(--text);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rp-bone.rp-far{stroke:var(--text-faint)}
+.rp-bone.rp-hl{stroke:var(--accent)}
+.rp-bone.rp-bat{stroke:var(--text-muted);stroke-width:6}
+.rp-bone.rp-bat.rp-hl{stroke:var(--accent)}
+.rp-headc{fill:var(--bg-page)}
+.rp-bone.rp-ghost{stroke:var(--text-soft);stroke-width:2;stroke-dasharray:4 5;opacity:.75}
+.rp-ghost.rp-headc{fill:none}
+.rp-joint{fill:var(--bg-page);stroke:var(--text);stroke-width:1.5}
+.rp-ground{stroke:var(--border);stroke-width:1}
+.rp-crease{stroke:var(--text-faint);stroke-width:2}
+.rp-arc{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+.rp-guide{stroke:var(--text-soft);stroke-width:1.2;stroke-dasharray:3 4}
+.rp-label rect{fill:var(--bg-elevated);stroke:var(--accent);stroke-width:1}
+.rp-label.outside rect{stroke:var(--status-review)}
+.rp-lt{fill:var(--text-strong);font-family:var(--font);font-size:var(--text-xs);font-weight:var(--weight-semibold)}
+.rp-ls{fill:var(--text-muted);font-family:var(--font);font-size:var(--text-eyebrow)}
+.rp-dial{fill:color-mix(in srgb,var(--bg-page) 70%,transparent);stroke:var(--border)}
+.rp-dial-t,.rp-dial-k,.rp-lane-k{fill:var(--text-soft);font-family:var(--font);font-size:var(--text-eyebrow)}
+.rp-dial-hip{stroke:var(--text-muted);stroke-width:3;stroke-linecap:round}
+.rp-dial-sh{stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.rp-lane{stroke:var(--track);stroke-width:4;stroke-linecap:round}
+.rp-lane-on{stroke:var(--text-muted);stroke-width:4;stroke-linecap:round}
+.rp-lane-on.rp-hl{stroke:var(--accent)}
+.rp-lane-now{stroke:var(--accent);stroke-width:1.5}
+.rp-tag{position:absolute;top:var(--space-3);left:var(--space-3);font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);
+  letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft)}
+.rp-hint{position:absolute;left:50%;bottom:var(--space-3);transform:translateX(-50%);display:inline-flex;align-items:center;gap:var(--tight-gap);
+  height:var(--control-h-xs);padding:0 var(--space-3);border:1px solid var(--border);border-radius:var(--radius-pill);
+  background:var(--bg-elevated);color:var(--text);font-family:var(--font);font-size:var(--text-xs);cursor:pointer;white-space:nowrap;
+  transition:background var(--dur-fast) var(--ease)}
+.rp-hint:hover{background:var(--state-hover)}
+.rp-hint:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.rp-tag.on-video{padding:var(--space-1) var(--space-2);border-radius:var(--radius-pill);color:var(--text);
+  background:color-mix(in srgb,var(--bg-page) 72%,transparent)}
+/* NEW COMPONENT — propose for the design system: source note under a video (where the footage comes from, what it stands for) */
+.rp-note{display:flex;align-items:flex-start;gap:var(--space-2);margin:var(--space-2) 0 0;font-size:var(--text-xs);line-height:var(--leading-normal);color:var(--text-soft)}
+.rp-note[hidden]{display:none}
+.rp-note .ph{flex:none;margin-top:2px;color:var(--text-muted)}
+
+/* At-this-moment rows: one measure each, clickable (shows it on the figure) */
+.mrows{display:flex;flex-direction:column;gap:var(--space-2)}
+.mrow{appearance:none;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:var(--tight-gap);
+  padding:var(--space-3);border:1px solid var(--separator);border-radius:var(--radius-md);background:transparent;
+  transition:background var(--dur-fast) var(--ease)}
+.mrow:hover{background:var(--state-hover-subtle)}
+.mrow.active{background:var(--state-selected);border-color:transparent}
+.mrow:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.mr-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--label-gap)}
+.mr-name{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text)}
+.mr-val{font-size:var(--text-md);font-weight:var(--weight-bold);color:var(--text-strong);font-variant-numeric:tabular-nums}
+.mr-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--label-gap);font-size:var(--text-xs);color:var(--text-soft)}
+.mrow .rb-dot{box-shadow:0 0 0 2px var(--bg-surface)}
+.mrow.active .rb-dot{box-shadow:0 0 0 2px var(--state-selected)}
+
+/* ============================================================================
+   Players
+   ============================================================================ */
+.role-sec + .role-sec{margin-top:var(--group-gap)}
+
+/* NEW COMPONENT: player card — propose for the design system ----------------
+   One player in the roster: who · status this session · what's moving ·
+   attendance · flags per session · whether their personal normal is set.
+   A link to the player page.                                              */
+.pcard{display:flex;flex-direction:column;gap:var(--stack-gap);text-decoration:none;color:inherit;min-width:0;
+  transition:background var(--dur-fast) var(--ease)}
+.pcard:hover{background:var(--state-hover-subtle)}
+.pcard:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.pk-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--label-gap)}
+.pk-head .cell-player{min-width:0}
+.pk-head .badge{flex:none}
+.pk-what{margin:0;font-size:var(--text-sm);color:var(--text-soft);line-height:var(--leading-snug);min-height:calc(2 * var(--leading-snug) * var(--text-sm))}
+.pk-marker{color:var(--text-muted);font-weight:var(--weight-medium)}
+.pk-note{align-items:flex-start;line-height:var(--leading-snug)}
+.pk-note i{color:var(--kpi-review);margin-top:1px}
+.pk-foot{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);margin-top:auto}
+.pk-stat{display:flex;flex-direction:column;gap:var(--label-gap)}
+.pk-row{display:flex;align-items:center;gap:var(--label-gap);font-size:var(--text-xs)}
+.pk-normal{display:flex;align-items:center;gap:var(--tight-gap);padding-top:var(--space-3);border-top:1px solid var(--separator);
+  font-size:var(--text-xs);color:var(--text-soft)}
+.pk-normal i{color:var(--status-plan)}
+.pk-normal.forming i{color:var(--status-warning)}
+.pk-normal.forming{color:var(--text-muted)}
+
+/* Attendance: one square per session, filled = there */
+.att{display:inline-flex;gap:var(--space-1)}
+.att i{width:8px;height:8px;background:var(--track)}
+.att i.on{background:var(--text-muted)}
+.sparkline i.miss,.sparkline:not(.flat) i.miss:last-child{background:transparent;box-shadow:inset 0 0 0 1px var(--bar-base)}
+
+/* ============================================================================
+   Sessions
+   ============================================================================ */
+.chart-card{display:flex;flex-direction:column}
+.sess-chart{flex:1;min-height:250px;--bar-gap:var(--space-3)}
+.sess-chart .bar-col{max-width:56px}
+.sess-chart .bar{appearance:none;border:0;background:none;font:inherit;padding:0;cursor:pointer;border-radius:var(--radius-sm)}
+.sess-chart .bar:hover .bar-col{background:var(--c,var(--text-faint))}
+.sess-chart .bar.active:hover .bar-col{background:var(--accent-hover)}
+.sess-chart .bar:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.blocks{display:flex;flex-wrap:wrap;gap:var(--tight-gap)}
+.watch-list{display:flex;flex-direction:column;gap:var(--label-gap)}
+.watch-row{display:flex;align-items:baseline;justify-content:space-between;gap:var(--label-gap);text-decoration:none;color:inherit;
+  padding:var(--space-1) 0;border-radius:var(--radius-sm)}
+.watch-row:hover .row-title{color:var(--accent-text)}
+.watch-row:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.dtable tbody tr.clickable:focus-visible{outline:none;box-shadow:inset var(--focus-ring)}
+.measured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.measured .metric-value{font-size:var(--text-2xl)}
+.measured .metric-label i{vertical-align:-2px}
+.drw-list{display:flex;flex-direction:column}
+.drw-list .list-row{padding:var(--space-2) var(--space-3)}
+.drw-list .list-row .row-sub i{vertical-align:-2px}
+.drw-note{margin-right:auto;font-size:var(--text-xs)}
+/* links that look like rows or buttons: no underline */
+a.list-row,a.btn{text-decoration:none}
+a.list-row{color:inherit}
+
+/* ============================================================================
+   Video first (2026-12-02)
+   ============================================================================ */
+/* NEW COMPONENT: clip thumbnail (.clip) — propose for the design system ------
+   A delivery as a video thumbnail: the frame that matters with the measure
+   drawn on it, circular play button with a FILLED triangle, moment + length,
+   caption below. Hover plays it. .row = thumbnail beside the caption.       */
+.clip{appearance:none;border:0;padding:0;font:inherit;text-align:left;color:inherit;text-decoration:none;cursor:pointer;
+  display:flex;flex-direction:column;gap:var(--label-gap);width:100%;min-width:0;background:none;border-radius:var(--radius-md)}
+.clip:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.clip-stage{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--radius-md);overflow:hidden;
+  background:var(--bg-page);box-shadow:inset 0 0 0 1px var(--separator);transition:box-shadow var(--dur-fast) var(--ease)}
+.clip:hover .clip-stage{box-shadow:inset 0 0 0 1px var(--border)}
+.clip.active{background:var(--state-selected);box-shadow:0 0 0 var(--space-2) var(--state-selected)}   /* selected = the grey fill, never blue */
+.clip-play{position:absolute;left:var(--space-2);bottom:var(--space-2);width:32px;height:32px;border-radius:50%;   /* corner, so it never covers the figure */
+  background:color-mix(in srgb,var(--bg-page) 55%,transparent);display:grid;place-items:center;
+  transition:opacity var(--dur-fast) var(--ease)}
+.clip-play::before{content:"";width:11px;height:13px;margin-left:3px;background:var(--text-strong);clip-path:polygon(0 0,100% 50%,0 100%)}
+.clip.playing .clip-play{opacity:0}
+.clip-moment,.clip-dur{position:absolute;bottom:var(--space-2);font-size:var(--text-eyebrow);color:var(--text-muted);
+  background:color-mix(in srgb,var(--bg-page) 70%,transparent);padding:1px 6px;border-radius:var(--radius-sm);font-variant-numeric:tabular-nums}
+.clip-moment{left:auto;right:var(--space-2);top:var(--space-2);bottom:auto}
+.clip-dur{right:var(--space-2)}
+.clip-cap{display:flex;flex-direction:column;gap:var(--tight-gap);min-width:0}
+.clip-top{display:flex;align-items:center;justify-content:space-between;gap:var(--label-gap)}
+.clip-title{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clip-top .badge{flex:none}
+.clip-meta{font-size:var(--text-xs);color:var(--text-soft);line-height:var(--leading-snug)}
+.clip .rp-bone{stroke-width:5}
+.clip.row{flex-direction:row;align-items:center;gap:var(--space-3)}
+.clip.row .clip-stage{flex:none;width:132px}
+.clip.row .clip-play{width:24px;height:24px;left:var(--tight-gap);bottom:var(--tight-gap)}
+.clip.row .clip-play::before{width:8px;height:10px;margin-left:2px}
+.clip.row .clip-moment{display:none}
+.clip-list{display:flex;flex-direction:column;gap:var(--space-3)}
+
+/* Player page: hero + delivery card */
+.deliv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3)}
+.deliv-title{margin:0;font-size:var(--text-xl);font-weight:var(--weight-bold);color:var(--text-strong)}
+.deliv-nav{flex:none;gap:var(--tight-gap)}
+#deliv .divider{margin:0}
+.hero-empty{min-height:320px;display:grid;place-items:center}
+.dtable.measures td.out-val{color:var(--status-review);font-weight:var(--weight-semibold)}
+
+/* Squad: one strip for the session at a glance */
+.glance{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);flex-wrap:wrap}
+.glance-areas{display:flex;flex-direction:column;gap:var(--label-gap)}
+.area-chips{display:flex;gap:var(--label-gap);flex-wrap:wrap}
+.area-chip{display:inline-flex;align-items:center;gap:var(--label-gap);height:var(--control-h-sm);padding:0 var(--space-3);
+  border:1px solid var(--chip-border);border-radius:var(--radius-md);color:var(--text);text-decoration:none;font-size:var(--text-sm);
+  transition:background var(--dur-fast) var(--ease)}
+.area-chip:hover{background:var(--state-hover-subtle)}
+.area-chip:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.area-chip i.ph{color:var(--text-muted)}
+.area-chip .soft{font-size:var(--text-xs)}
+.sess-note{margin:var(--space-2) 0 0;font-size:var(--text-xs)}
+/* Players: no clips for an absent player */
+.clip-none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--tight-gap);color:var(--text-soft);font-size:var(--text-xs)}
+.clip-none i.ph{font-size:var(--icon-lg)}
+.drw-clips{--grid-gap:var(--space-3)}
+
+/* ============================================================================
+   v2 · Built on the reports (2026-12-02)
+   ============================================================================ */
+.ph-code{font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--text-soft);margin-left:var(--label-gap)}
+.mono{font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--text-muted);white-space:nowrap}
+.pill.bad{color:var(--status-review);border-color:color-mix(in srgb,var(--status-review) 45%,transparent)}
+.ball-ctx{display:flex;flex-wrap:wrap;gap:var(--tight-gap)}
+.ball-ctx .pill{border:1px solid var(--pill-border);background:transparent;color:var(--text-muted);font-size:var(--text-xs)}
+.tab-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:var(--tight-gap);vertical-align:2px;background:var(--text-soft)}   /* to watch: neutral */
+.tab-dot.outside{background:var(--status-review)}
+
+/* Findings strip: clip + question + answer */
+.finding .clip-meta{display:flex;flex-direction:column;gap:var(--tight-gap)}
+.finding .fq{color:var(--text);font-weight:var(--weight-semibold);font-size:var(--text-sm);line-height:var(--leading-snug)}
+.finding .fa{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* NEW COMPONENT: report section (.rpt) — propose for the design system -------
+   The reports' page pattern: question · one-line answer · camera-tagged
+   evidence · insight · for the coach · limits · footnote.                   */
+.rpt{display:flex;flex-direction:column;gap:var(--space-5);padding:var(--space-5);background:var(--bg-surface);border-radius:var(--radius-md)}
+.rpt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-4)}
+.rpt-q{display:flex;flex-direction:column;gap:var(--tight-gap)}
+.rpt-title{margin:0;font-size:var(--text-xl);font-weight:var(--weight-bold);color:var(--text-strong);line-height:var(--leading-snug)}
+.rpt-tags{display:flex;gap:var(--tight-gap);flex:none}
+.rpt-answer{margin:0;font-size:var(--text-md);color:var(--text-muted);line-height:var(--leading-normal);max-width:880px}
+.rpt-block{display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
+.rpt-bhead{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.cams{display:flex;gap:var(--tight-gap);flex-wrap:wrap;justify-content:flex-end}
+.cam{font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft);
+  border:1px solid var(--chip-border);border-radius:var(--radius-sm);padding:1px 6px}
+.rpt-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5)}
+.rpt-maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}
+.rpt-maps.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rpt-kpis{gap:var(--space-10)}
+.kpi-sub{font-size:var(--text-xs);color:var(--text-soft);margin-top:2px}
+.rpt-cond{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);font-size:var(--text-sm);color:var(--text-muted)}
+.rpt-cond span{display:inline-flex;align-items:center;gap:var(--tight-gap)}
+.rpt-cond b{color:var(--text-soft);font-weight:var(--weight-semibold);font-size:var(--text-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;margin-right:2px}
+.rpt-cond + .chart-note{margin-top:calc(-1 * var(--space-3))}
+.rpt-what,.rpt-video-note{font-size:var(--text-sm);color:var(--text-muted);line-height:var(--leading-normal);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--bg-subtle)}
+.rpt-video-note{display:flex;gap:var(--label-gap);align-items:flex-start}
+.rpt-video-note i{color:var(--accent-text);margin-top:2px}
+.rpt-steps{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.rpt-steps span{display:inline-flex;align-items:center;gap:var(--label-gap);font-size:var(--text-sm);color:var(--text-muted);padding:var(--space-1) var(--space-3);border:1px solid var(--chip-border);border-radius:var(--radius-pill)}
+.rpt-steps b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--bg-elevated);color:var(--text);font-size:var(--text-eyebrow)}
+.rpt-callouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-3)}
+.rpt-call{padding:var(--space-3) var(--space-4);border-left:3px solid var(--border);background:var(--bg-subtle);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.rpt-call p{margin:var(--tight-gap) 0 0;font-size:var(--text-sm);color:var(--text-muted);line-height:var(--leading-normal)}
+.rpt-call.coach{border-left-color:var(--status-plan)}
+.rpt-call.limits{border-left-color:var(--status-warning)}
+.rpt-foot{display:flex;gap:var(--label-gap);margin:0;font-size:var(--text-xs);color:var(--text-soft);line-height:var(--leading-normal)}
+.rpt-foot i{margin-top:2px}
+.rpt-tablewrap{overflow-x:auto}
+.rpt-table td{vertical-align:middle}
+.rpt-table tr.hl td{background:var(--bg-subtle)}
+.rpt-table td.out-val,.dtable td.out-val{color:var(--status-review);font-weight:var(--weight-semibold)}
+.rpt-table tbody tr[data-i],.rpt-table tbody tr[data-key]{cursor:pointer}
+.rpt-table tbody tr[data-i]:hover,.rpt-table tbody tr[data-key]:hover{background:var(--state-hover-subtle)}
+.rpt-clips{--grid-gap:var(--space-3)}
+
+/* NEW COMPONENT: report charts (.rc-*) — propose for the design system -------- */
+.rc-points{position:relative;margin:var(--space-2) 40px 0 0}
+.bp-dot.big{width:14px;height:14px}
+.t-stock{background:var(--text-faint)}
+.t-slower{background:var(--series-amber)}
+.t-bouncer{background:var(--series-purple)}
+.t-yorker{background:var(--series-teal)}
+.t-wide{background:var(--series-indigo)}
+.rc-legend{gap:var(--space-4)}
+.rc-key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:var(--tight-gap);vertical-align:-1px}
+.rc-key.ctrl{background:var(--text-faint)}
+.rc-key.false{background:var(--status-review)}
+.rc-key.left{background:transparent;box-shadow:inset 0 0 0 1.5px var(--text-faint)}
+.rc-key.ft{background:var(--status-warning)}
+.rc-key.mid{background:var(--accent)}
+.rc-days{height:120px;gap:var(--space-1)}
+svg.rc-pitch,svg.rc-wagon,svg.rc-release,svg.rc-scatter{display:block;width:100%;height:auto;max-height:340px}
+svg.rc-wagon{max-width:300px;margin:0 auto}
+.rc-strip{fill:var(--bg-subtle)}
+.rc-zone{fill:transparent;stroke:var(--separator)}
+.rc-zone.alt{fill:color-mix(in srgb,var(--bg-elevated) 50%,transparent)}
+.rc-zlabel{fill:var(--text-soft);font-family:var(--font);font-size:var(--text-eyebrow)}
+.rc-stumps{fill:var(--text-faint)}
+.rc-ball{fill:var(--text-faint);stroke:var(--bg-surface);stroke-width:1;cursor:pointer}
+.rc-ball:hover{fill:var(--text)}
+.rc-ball.false{fill:var(--status-review)}
+.rc-ball.left{fill:transparent;stroke:var(--text-faint);stroke-width:1.5}
+.rc-ball.ft{fill:var(--status-warning)}
+.rc-ball.t-stock{fill:var(--text-faint)} .rc-ball.t-slower{fill:var(--series-amber)} .rc-ball.t-bouncer{fill:var(--series-purple)}
+.rc-ball.t-yorker{fill:var(--series-teal)} .rc-ball.t-wide{fill:var(--series-indigo)}
+.rc-ball.late{stroke:var(--text-strong);stroke-width:1.5}
+.rc-zonebox{fill:color-mix(in srgb,var(--status-plan) 12%,transparent);stroke:color-mix(in srgb,var(--status-plan) 55%,transparent);stroke-dasharray:3 3}
+.rc-ring{fill:none;stroke:var(--border)}
+.rc-ring.dash{stroke-dasharray:3 4}
+.rc-axis{stroke:var(--separator)}
+.rc-shot{stroke:var(--text-faint);stroke-width:2;stroke-linecap:round;cursor:pointer}
+.rc-shot.mid{stroke:var(--accent)}
+.rc-shot:hover{stroke:var(--text)}
+.rc-bat{fill:var(--text)}
+.rc-rows{display:flex;flex-direction:column}
+.rc-row{appearance:none;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;
+  display:grid;grid-template-columns:minmax(180px,1.1fr) minmax(160px,1.4fr) minmax(200px,1.2fr);align-items:center;gap:var(--space-4);
+  padding:var(--space-2) var(--space-2);border-bottom:1px solid var(--separator);border-radius:var(--radius-sm)}
+.rc-row:hover{background:var(--state-hover-subtle)}
+.rc-row:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.rc-label{font-size:var(--text-sm);color:var(--text)}
+.rc-nums{font-size:var(--text-xs);color:var(--text-muted);text-align:right}
+.rc-bar{margin:0}
+.rb-dot.open{background:var(--bg-surface);box-shadow:inset 0 0 0 2px var(--status-plan),0 0 0 2px var(--bg-surface)}
+.rb-dot.open.outside{box-shadow:inset 0 0 0 2px var(--status-review),0 0 0 2px var(--bg-surface)}
+.rc-team{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--marker)}
+.rc-timeline{display:flex;flex-direction:column;gap:var(--space-3)}
+.rc-tl-row,.rc-tl-axis{display:grid;grid-template-columns:220px 1fr;gap:var(--space-4);align-items:center}
+.rc-tl-label{font-size:var(--text-sm);color:var(--text-muted)}
+.rc-tl-track,.rc-tl-ticks{position:relative;height:34px}
+.rc-tl-track{background:var(--bg-subtle);border-radius:var(--radius-sm)}
+.rc-tl-move{position:absolute;top:8px;height:18px;border-radius:var(--radius-sm);background:var(--series-amber)}
+.rc-tl-set{position:absolute;top:8px;height:18px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--accent) 35%,transparent);overflow:hidden}
+.rc-tl-set b{display:block;padding:1px var(--space-2);font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);color:var(--text-strong);white-space:nowrap}
+.rc-tl-ball{position:absolute;top:4px;width:12px;height:26px;margin-left:-6px;border-radius:var(--radius-sm);background:var(--text-strong)}
+.rc-tick{position:absolute;top:0;transform:translateX(-50%);font-size:var(--text-eyebrow);color:var(--text-soft)}
+.rc-tl-release{position:absolute;top:16px;transform:translateX(-50%);font-size:var(--text-eyebrow);color:var(--accent-text);white-space:nowrap}
+.rpt-maps .rpt-bhead{min-height:32px;align-items:flex-start}
+/* Squad v2: session glance + nets */
+.glance-cond{display:flex;flex-direction:column;gap:var(--tight-gap);font-size:var(--text-sm);color:var(--text-muted)}
+.glance-cond span{display:inline-flex;align-items:center;gap:var(--label-gap)}
+.glance-cond i.ph{color:var(--text-soft)}
+.net-rows{display:flex;flex-direction:column;gap:var(--tight-gap)}
+.net-row{padding:var(--space-2) var(--space-3);background:var(--bg-subtle)}
+.net-row:hover{background:var(--state-hover)}
+.net-row .avatar{border-radius:var(--radius-sm);font-size:var(--text-eyebrow)}
+.net-card .row-sub{margin:0}
+.watch-row.stacked{flex-direction:column;align-items:flex-start;gap:var(--space-1)}
+.watch-row.stacked .row-sub{line-height:var(--leading-snug)}
+
+/* Profile view (player page) + Players table */
+.view-bar{margin:calc(-1 * var(--space-2)) 0 var(--header-gap)}
+.view-bar .segment .tab{display:inline-flex;align-items:center;gap:var(--tight-gap)}
+.pf-id{display:flex;align-items:center;gap:var(--space-3)}
+.pf-ava{width:52px;height:52px;border-radius:var(--radius-md);background:var(--bg-elevated);display:grid;place-items:center;font-weight:var(--weight-bold);color:var(--text-strong)}
+.pf-name{font-size:var(--text-xl);font-weight:var(--weight-bold);color:var(--text-strong)}
+.pf-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3) var(--space-4);margin:0}
+.pf-fact dt{font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft)}
+.pf-fact dd{margin:2px 0 0;font-size:var(--text-sm);color:var(--text)}
+.pf-who .divider{margin:0}
+.pf-att{display:flex;gap:var(--space-1)}
+.pf-att i{width:14px;height:14px;background:var(--track)}
+.pf-att i.on{background:var(--text-muted)}
+.pf-inj{display:flex;gap:var(--label-gap);align-items:flex-start}
+.pf-inj i{color:var(--kpi-review);margin-top:2px}
+.pf-stand{display:flex;flex-direction:column;gap:var(--tight-gap)}
+.pf-area{appearance:none;border:0;font:inherit;text-align:left;width:100%;padding:var(--space-3);background:var(--bg-subtle)}
+.pf-area:hover{background:var(--state-hover)}
+.pf-area .row-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pf-clips{--grid-gap:var(--space-3)}
+.pf-trend{appearance:none;border:0;font:inherit;text-align:left;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:var(--space-2);transition:background var(--dur-fast) var(--ease)}
+.pf-trend:hover{background:var(--state-hover-subtle)}
+.pf-trend:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.pf-trend .chart-head{margin-bottom:0}
+.pf-now{display:flex;align-items:baseline;gap:var(--label-gap);flex-wrap:wrap}
+.pf-now b{font-size:var(--text-xl);color:var(--text-strong)}
+.pf-now .soft{font-size:var(--text-xs)}
+.pf-bars{height:150px;--bar-gap:var(--space-2);align-items:flex-end}
+.pf-bars .bar-lbl b{font-size:var(--text-eyebrow)}
+.pl-why{max-width:230px;margin-top:var(--tight-gap);line-height:var(--leading-snug)}   /* his one headline (attention.js), wraps */
+.pl-why b{font-weight:var(--weight-semibold);color:var(--text)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nowrap{white-space:nowrap}
+.pl-why .soft{color:inherit}
+
+/* ---- Kinogram · NEW COMPONENT — propose for the design system ----------------------------------
+   The phases of one ball side by side: real frame on top, measured figure below, measures underneath. */
+.hero-col{display:flex;flex-direction:column;gap:var(--grid-gap);min-width:0}
+.kino{display:grid;grid-template-columns:repeat(var(--kino-n,4),minmax(0,1fr));gap:var(--space-3)}
+.kino-ph{appearance:none;display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-2);border:1px solid transparent;border-radius:var(--radius-md);
+  background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.kino-ph:hover{background:var(--state-hover)}
+.kino-ph:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.kino-ph.active{background:var(--state-selected)}                /* selected = the grey fill, never blue */
+.kino-img{display:block;aspect-ratio:4/5;border-radius:var(--radius-sm);overflow:hidden;background:var(--bg-page)}
+.kino-img img{display:block;width:100%;height:100%;object-fit:cover}
+.kino-fig{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--radius-sm);background:var(--bg-page);overflow:hidden}
+.kino-fig .rp-bone{stroke-width:5}
+.kino-cap{display:flex;flex-direction:column;gap:var(--space-1)}
+.kino-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-2)}
+.kino-name{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text)}
+.kino-ph.active .kino-name{color:var(--text-strong)}
+.kino-t{font-size:var(--text-eyebrow);color:var(--text-soft);white-space:nowrap}
+.kino-ms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-1)}
+.kino-m{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-2);font-size:var(--text-xs);line-height:var(--leading-snug);color:var(--text-muted)}
+.kino-mn{min-width:0}
+.kino-mv{flex:none;font-variant-numeric:tabular-nums;color:var(--text)}
+.kino-m.outside .kino-mv{color:var(--status-review)}
+.kino-m.on .kino-mn{color:var(--text)}
+.kino-none{font-size:var(--text-xs);color:var(--text-faint)}
+#kino .rp-note{margin-top:var(--space-3)}
+
+/* ---- 3D version ---------------------------------------------------------------------------------
+   The 3D body (body3d.js) draws on a canvas behind each figure SVG; the SVG keeps the ground, arcs,
+   labels and dials, so its stick bones are hidden once the 3D body is available. */
+.r3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.has-3d .rp-svg .rp-bone,.has-3d .rp-svg .rp-joint,.has-3d .rp-svg .rp-headc{visibility:hidden}
+.side-logo{display:flex;align-items:center;gap:var(--space-2)}
+.ver-tag{white-space:nowrap}   /* a neutral .pill: status badge colours mean status, never labels */
+.kino-fig.real{aspect-ratio:4/5}
+.kino-src{position:absolute;left:var(--space-2);top:var(--space-2);font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);
+  letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft)}
+
+/* 3D from footage · NEW COMPONENT — the reconstructed body over the right of the real video */
+.rp-3d{position:absolute;top:var(--space-3);right:var(--space-3);bottom:var(--space-3);width:28%;min-width:160px;border:1px solid var(--border);
+  border-radius:var(--radius-md);background:color-mix(in srgb,var(--bg-page) 94%,transparent);overflow:hidden;transition:opacity var(--dur-fast) var(--ease)}
+.rp-3d[hidden]{display:none}
+.rp-3d.out canvas{opacity:.35}
+.rp-3d-tag{position:absolute;top:var(--space-2);left:var(--space-2);font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);
+  letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft)}
+.rp-3d-views{position:absolute;left:var(--space-2);right:var(--space-2);bottom:var(--space-2);display:flex}   /* the design system's .segment */
+.rp-3d-views .tab{flex:1;padding-left:0;padding-right:0}
+.rp-3d-off{display:none;position:absolute;left:0;right:0;top:45%;text-align:center;font-size:var(--text-xs);color:var(--text-soft)}
+.rp-3d.out .rp-3d-off{display:block}
+
+/* ---- Needs a look · NEW COMPONENT (.fl-list) — propose for the design system --------------------
+   One clickable row per player who needs a look: clip (or the load number), his one headline with the
+   number and his usual range, what to do, then his status. Red only for "outside his range". */
+.fl-list{padding:0}
+.fl-row:first-child{border-top-left-radius:var(--radius-md);border-top-right-radius:var(--radius-md)}
+.fl-row:last-child{border-bottom-left-radius:var(--radius-md);border-bottom-right-radius:var(--radius-md)}
+.fl-row{display:grid;grid-template-columns:168px minmax(0,1fr) auto auto;align-items:center;gap:var(--space-4);
+  padding:var(--card-pad);color:inherit;text-decoration:none;transition:background var(--dur-fast) var(--ease)}
+.fl-row + .fl-row{border-top:1px solid var(--separator)}
+.fl-row:hover{background:var(--state-hover-subtle)}
+.fl-row:focus-visible{outline:none;box-shadow:var(--focus-ring);position:relative}
+.fl-media{display:block;min-width:0}
+.fl-media .clip{pointer-events:none}
+.fl-num{display:flex;flex-direction:column;justify-content:center;gap:var(--tight-gap);aspect-ratio:16/9;padding:0 var(--space-3);
+  border-radius:var(--radius-md);background:var(--bg-page);box-shadow:inset 0 0 0 1px var(--separator)}
+.fl-num b{font-size:var(--text-2xl);font-weight:var(--weight-bold);color:var(--text-strong);font-variant-numeric:tabular-nums;line-height:1}
+.fl-num span{font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft)}
+.fl-body{display:flex;flex-direction:column;gap:var(--tight-gap);min-width:0}
+.fl-who{display:flex;align-items:baseline;gap:var(--label-gap)}
+.fl-who .soft{font-size:var(--text-xs)}
+.fl-what{font-size:var(--text-base);color:var(--text)}
+.fl-what b{font-weight:var(--weight-semibold);color:var(--text-strong);font-variant-numeric:tabular-nums}
+.fl-do{display:flex;align-items:center;gap:var(--label-gap);font-size:var(--text-sm);color:var(--text-muted)}
+.fl-do .ph{color:var(--text-soft)}
+.fl-end{display:flex;flex-direction:column;align-items:flex-end;gap:var(--label-gap);white-space:nowrap}
+.fl-end .soft{font-size:var(--text-xs)}
+.fl-row .chev{color:var(--text-soft)}
+.fl-calm{display:flex;flex-wrap:wrap;align-items:center;gap:var(--label-gap);margin-top:var(--space-4);font-size:var(--text-sm);color:var(--text-muted)}
+.fl-calm .ph{color:var(--text-soft);font-size:var(--icon-sm)}
+.fl-out{color:var(--text-strong);font-weight:var(--weight-semibold)}   /* plain words in the table: red stays for the status column */
+.fl-up{display:inline-flex;align-items:center;gap:var(--tight-gap);color:var(--text)}
+.fl-up .ph{color:var(--text-soft)}
+.pl-focus{margin-bottom:var(--group-gap)}
+.pl-focus .fl-calm{margin-top:0}
+.mr-out{color:var(--status-review);font-weight:var(--weight-semibold)}   /* red words, no badge: the badge is kept for his headline */

@@ -1,0 +1,309 @@
+/* ============================================================================
+   MERIDIAN DESIGN SYSTEM · TOKENS  (dark theme)
+   ----------------------------------------------------------------------------
+   This file is the SINGLE SOURCE OF TRUTH for the look of the product.
+   Change a value HERE and every page + component that uses it updates.
+
+   HOW TO READ THIS FILE
+     1. PRIMITIVES  — the raw palette/scale. Do NOT use these directly in UI.
+     2. SEMANTIC    — the tokens you actually use (--bg-surface, --accent …).
+                      They point at primitives, so re-skinning = editing step 1.
+     3. LEGACY MAP  — keeps the original prototype pages working. Ignore for new UI.
+
+   RULE FOR NEW UI: only ever use SEMANTIC tokens via var(), e.g.
+     background: var(--bg-surface);  color: var(--text);  gap: var(--space-4);
+   Never paste a raw hex code into a component.
+   ============================================================================ */
+
+:root{
+  color-scheme: dark;
+
+  /* ======================================================================
+     1 · PRIMITIVES  (raw values — not for direct use)
+     ====================================================================== */
+
+  /* Accent (brand blue) */
+  --blue-400:#33B2FF;   --blue-500:#009CFF;   --blue-600:#0B8CE6;   --blue-700:#5CC2FF;
+  --blue-950:#07293E;   --blue-tint:#082D44;  --blue-border:#0C4A6E;
+
+  /* Neutrals — near-black surfaces → light text */
+  --ink-950:#0A0A0A;    /* page            */
+  --ink-900:#101010;    /* surface / card  */
+  --ink-800:#171717;    /* subtle inset    */
+  --ink-750:#1C1C1C;    /* muted           */
+  --ink-700:#1F1F1F;    /* elevated control*/
+  --ink-600:#262626;    /* hover           */
+  --ink-500:#282828;    /* border          */
+  --ink-450:#1A1A1A;    /* separator       */
+  --ink-400:#3A3A3A;    /* disabled line   */
+  --ink-550:#252525;    /* bar track       */
+  --ink-520:#2C2C2C;    /* chip outline    */
+  --ink-930:#0E0E0E;    /* inset tile      */
+  --ink-870:#1B1B1B;    /* thin bar track  */
+  --ink-480:#202020;    /* inset tile line */
+  --ink-470:#2F2F2F;    /* bar / sparkline base */
+  --ink-420:#424242;    /* outline pill    */
+
+  /* Greys — text */
+  --grey-500:#555555;   --grey-400:#6B6B6B;   --grey-300:#787878;
+  --grey-200:#ACACAC;   --grey-100:#E6E6E6;   --grey-50:#ECECEC;   --grey-0:#F0F0F0;
+  --grey-250:#9F9F9F;   --grey-75:#D9D9D9;   --grey-60:#E9E9E9;   --grey-350:#979797;
+
+  /* Status / data hues (+ matching dark fills) */
+  --green-400:#80D78A;  --green-950:#12241A;
+  --orange-400:#FC7D52; --orange-950:#2A1710;
+  --red-400:#FF5C4F;    --red-950:#2A1210;
+  --yellow-300:#E1CE76; --yellow-950:#2A2207;
+
+  /* ======================================================================
+     2 · SEMANTIC TOKENS  ← USE THESE IN UI
+     ====================================================================== */
+
+  /* Backgrounds */
+  --bg-page:       var(--ink-950);   /* app background                         */
+  --bg-surface:    var(--ink-900);   /* cards, panels                          */
+  --bg-subtle:     var(--ink-800);   /* table rows, insets, thumbnails         */
+  --bg-muted:      var(--ink-750);   /* quiet fills                            */
+  --bg-elevated:   var(--ink-700);   /* secondary buttons, pills, inputs       */
+  --bg-hover:      var(--ink-600);   /* hover state of elevated surfaces       */
+
+  /* Lines */
+  --border:        var(--ink-500);   /* default borders                        */
+  --border-subtle: var(--ink-750);   /* faint dividers inside cards            */
+  --separator:     var(--ink-450);   /* hairline rules                         */
+  --line-disabled: var(--ink-400);
+  --track:         var(--ink-550);   /* empty part of a bar                    */
+  --track-thin:    var(--ink-870);   /* empty part of a 2px mini bar           */
+  --bg-inset:      var(--ink-930);   /* small tile inside a card (drill tile)  */
+  --border-inset:  var(--ink-480);   /* outline of an inset tile               */
+  --chip-border:   var(--ink-520);   /* outline of an unselected filter chip   */
+  --marker:        var(--grey-75);   /* target / reference tick on a bar       */
+  --text-chip:     var(--grey-250);  /* unselected filter-chip label           */
+  --bar-base:      var(--ink-470);   /* un-highlighted chart bar / sparkline   */
+  --pill-border:   var(--ink-420);   /* outline pill (e.g. "Match Day")        */
+  --text-highlight:var(--grey-60);   /* the selected bar's value + day label   */
+  --text-user:     var(--grey-350);  /* signed-in user's name in the sidebar   */
+  --text-button:   var(--grey-100);  /* label on a secondary button            */
+  --kpi-out:       #FF4747;          /* KPI "Out" number                       */
+  --kpi-review:    var(--series-indigo); /* KPI "To review" number #4066FF     */
+
+  /* Text */
+  --text:          var(--grey-50);   /* body / default                         */
+  --text-strong:   var(--grey-0);    /* emphasised headings, pill titles       */
+  --text-muted:    var(--grey-200);  /* secondary                              */
+  --text-soft:     var(--grey-400);  /* captions, eyebrows, meta               */
+  --text-faint:    var(--grey-300);  /* de-emphasised numerals, arrows         */
+  --text-disabled: var(--grey-500);
+
+  /* Accent */
+  --accent:        var(--blue-500);  /* primary CTA fill, active states        */
+  --accent-hover:  var(--blue-600);
+  --accent-text:   var(--blue-400);  /* accent used as a link / text on dark   */
+  --accent-ink:    var(--blue-700);
+  --accent-soft:   var(--blue-950);  /* tinted accent background               */
+  --accent-tint:   var(--blue-tint);
+  --accent-border: var(--blue-border);
+  --on-accent:     #ffffff;          /* text/icon on top of an accent fill     */
+
+  /* Status (dot/label + its soft background chip) */
+  --status-plan:       var(--green-400);   --status-plan-bg:    var(--green-950);  /* done / plan met */
+  --status-partial:    var(--orange-400);  --status-partial-bg: var(--orange-950); /* partial         */
+  --status-review:     var(--red-400);     --status-review-bg:  var(--red-950);    /* needs review    */
+  --status-neutral:    var(--grey-300);    --status-neutral-bg: var(--ink-750);    /* not observed    */
+  --status-warning:    var(--yellow-300);  --status-warning-bg: var(--yellow-950); /* caution badge   */
+  --now-line:          var(--red-400);                                             /* current-time line */
+
+  /* ======================================================================
+     3 · TYPOGRAPHY
+     ====================================================================== */
+  --font: "Urbanist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --text-eyebrow:11px;  /* uppercase labels   */
+  --text-xs:12px;  --text-sm:13px;  --text-base:14px;  --text-md:15px;
+  --text-lg:18px;  --text-xl:22px;  --text-2xl:26px;   --text-3xl:30px;
+
+  --weight-regular:400; --weight-medium:500; --weight-semibold:600; --weight-bold:700;
+  --leading-tight:1.1;  --leading-snug:1.3;  --leading-normal:1.5;
+  --tracking-eyebrow:.06em;
+
+  /* ======================================================================
+     4 · SPACING  (4px base scale)
+     ====================================================================== */
+  --space-0:0;   --space-1:4px;  --space-2:8px;  --space-3:12px; --space-4:16px;
+  --space-5:20px; --space-6:24px; --space-7:28px; --space-8:32px; --space-10:40px; --space-12:48px;
+
+  /* ======================================================================
+     4b · LAYOUT & GRID   (measured from Frame 99 @1280px, snapped to the 4px scale)
+     Every screen = [ sidebar | page ].  The page has a header row, then a
+     12-column grid of cards.  Use these — never invent a margin or gap.
+     ====================================================================== */
+  /* sidebar */
+  --sidebar-w:          197px;  /* Frame 99 exact                                       */
+  --sidebar-w-collapsed: 64px;  /* icon-only state                                      */
+  --sidebar-pad-x:       12px;  /* left + right inset of logo row, nav pills, button   */
+  --sidebar-pad-top:     24px;  /* window top → logo row                      · SVG 23  */
+  --sidebar-pad-bottom:  16px;  /* user row → window bottom                             */
+  --sidebar-logo-h:      24px;  /* logo row height                                      */
+  --sidebar-logo-gap:    32px;  /* logo row → first nav pill (pill top = 80)  · SVG 80  */
+  --nav-item-h:          40px;  /* nav pill height                            · SVG 41  */
+  --nav-item-pad-x:      12px;  /* inside the pill, either side of icon+label · SVG 12  */
+  --nav-item-gap:         8px;  /* between nav pills (48px pitch)             · SVG 46–48 */
+  --nav-icon-gap:        10px;  /* icon → label                                · SVG 10  */
+  --sidebar-foot-gap:    16px;  /* Plan-a-session button → user row           · SVG 14  */
+  /* the logo, nav icons and footer all start on ONE line:
+     sidebar-pad-x + nav-item-pad-x = 24px from the sidebar's left edge                  */
+  /* page (everything right of the sidebar) */
+  --page-pad-x:          16px;  /* left (from sidebar) + right (to window edge) · SVG 18/16 */
+  --page-pad-top:        24px;  /* top of window → header controls           · SVG 26  */
+  --header-h:            42px;  /* header row = control height (search, buttons)        */
+  --header-gap:          24px;  /* header row → first row of cards  (24+42+24 = 90 · SVG 90) */
+  /* grid */
+  --grid-cols:           12;
+  --grid-gap:            16px;  /* between cards, both directions            · SVG 14–16 */
+  --group-gap:           32px;  /* between page sections (a titled group of cards)     */
+  /* inside a card */
+  --card-pad:            12px;  /* all four sides                             · SVG 12–13 */
+  --stack-gap:           12px;  /* between blocks inside a card (title → chart → list)  */
+  --label-gap:            8px;  /* label → its control / value                          */
+  --tight-gap:            4px;  /* the minimum gap anywhere (icon ↔ text in a chip)     */
+
+  /* ======================================================================
+     5 · RADIUS   (12px everywhere; 8px for the smallest chips)
+     ====================================================================== */
+  /* DECISION (owner, 2026-11-30): keep 12px for cards, tiles, buttons, inputs and
+     nav pills, even though Frame 99 draws cards at r10 and buttons at r8.
+     Small chips / tags / badges (≤27px tall) stay at --radius-sm or less. */
+  --radius-sm:8px;  --radius-md:12px;  --radius-lg:12px;  --radius-pill:999px;
+
+  /* ======================================================================
+     6 · ELEVATION
+     ====================================================================== */
+  /* Cards are FLAT (no shadow). Shadows are only for things that float above the page. */
+  --shadow-card:0 1px 2px rgba(0,0,0,.6);      /* rarely used — cards stay flat              */
+  --shadow-menu:0 8px 24px rgba(0,0,0,.55);    /* tooltip, popover                            */
+  --shadow-pop:0 18px 44px rgba(0,0,0,.7);     /* dropdown menu, date picker, toast, dialog, drawer */
+  --scrim:rgba(0,0,0,.6);                      /* dims the page behind a dialog / drawer      */
+
+  /* Layers (z-index) — the ONLY z-index values allowed. Higher = on top. */
+  --z-raised:1;      /* a bar over its band, a marker over a chart   */
+  --z-sticky:10;     /* sticky table header, sticky toolbar          */
+  --z-sidebar:30;    /* app sidebar                                  */
+  --z-menu:50;       /* dropdown menu, date picker, popover          */
+  --z-drawer:60;     /* side drawer + its scrim                      */
+  --z-dialog:70;     /* dialog + its scrim, clip lightbox            */
+  --z-toast:80;      /* toasts sit above dialogs                     */
+  --z-tooltip:90;    /* tooltips sit above everything                */
+
+  /* ======================================================================
+     7 · ICONS  (Phosphor font sizes)
+     ====================================================================== */
+  --icon-sm:14px;  --icon-md:16px;  --icon-lg:20px;  --icon-xl:24px;
+
+  /* ======================================================================
+     7a · LOGO   (assets in design-system/assets/ — canonical artwork from core/shell.js)
+     ====================================================================== */
+  --logo-color:  #FFFFFF;   /* on dark surfaces (this theme). Light surfaces use #0A0A0A */
+  --logo-h:      22px;      /* product UI: sidebar / header                              */
+  --logo-h-lg:   40px;      /* sign-in, splash, empty states                             */
+  --logo-h-min:  16px;      /* never render the logo smaller than this                   */
+
+  /* ======================================================================
+     7b · DATA-VIZ  (bar / chart / sparkline series colours + gradients)
+     Use a series colour to distinguish one metric/drill from another.
+     ====================================================================== */
+  --series-blue:   #009CFF;   /* primary / default bar            */
+  --series-indigo: #4066FF;
+  --series-purple: #7A56E5;
+  --series-magenta:#BD3D81;
+  --series-teal:   #6AC1D5;
+  --series-mint:   #80D78A;   /* Pressing combinations            */
+  --series-green:  #37B36B;
+  --series-salmon: #DD8061;   /* Rondo 6v2                        */
+  --series-amber:  #BE883B;
+  --series-orange: #FC7D52;
+  --series-red:    #C85D5D;
+  /* Squad status (donut ring, its legend, status stack) */
+  --squad-full:    #1529AA;   /* navy      */
+  --squad-mod:     #17B42D;   /* green     */
+  --squad-out:     #FF0000;   /* red       */
+  /* Availability matrix (dot = full · rounded square = modified · dash = unavailable) */
+  --avail-full:    var(--series-green);   /* #37B36B */
+  --avail-mod:     var(--series-amber);   /* #BE883B */
+  --avail-out:     var(--series-red);     /* #C85D5D */
+  /* Calendar session tiles (week calendar) — dark tint + accent stripe per type */
+  --cal-pitch-bg:#13201A;  --cal-pitch-accent:#6F9588;
+  --cal-gym-bg:#151C24;    --cal-gym-accent:#7C879D;
+  --cal-match-bg:#241C12;  --cal-match-accent:#AD9057;
+  --cal-hour:48px;          /* height of one hour row in the week calendar */
+  /* Heat-map cells — 8 steps, low → high (role percentile) */
+  --heat-1:#B69797;  --heat-2:#E0D8D8;  --heat-3:#B9B9B9;  --heat-4:#D2E1D6;
+  --heat-5:#ABB9AF;  --heat-6:#A3D2B1;  --heat-7:#7DBB90;  --heat-8:#5FBB7B;
+  --heat-ink:#303030;          /* number on a light cell */
+  /* gradient fills (horizontal) */
+  --grad-bar:       linear-gradient(90deg,#8BB9D5,#009CFF 49.52%,#005E99); /* benchmark fill — spans the FILLED length, not the track */
+  --grad-diverge:   linear-gradient(90deg,#B47878,#B9B9B9 48%,#58BC76);   /* low → mid → high    */
+  --grad-occupancy: linear-gradient(90deg,#1522B1,#18C91B 48%,#FF0000);   /* pitch heat / ACWR   */
+
+  /* ======================================================================
+     8 · CONTROL SIZES / MOTION
+     ====================================================================== */
+  --control-h:42px;          /* buttons, inputs, dropdowns, header controls */
+  --control-h-sm:34px;       /* small buttons, table toolbars               */
+  --control-h-xs:28px;       /* pagination, compact icon buttons            */
+
+  /* Motion — short and quiet. Only animate things that appear/disappear or change state. */
+  --dur-fast:.12s;   /* hover, press, colour changes                   */
+  --dur:.2s;         /* menus, tooltips, toasts, switches              */
+  --dur-slow:.28s;   /* drawers and dialogs (bigger surfaces)          */
+  --ease:cubic-bezier(.4,0,.2,1);        /* standard                         */
+  --ease-out:cubic-bezier(.2,.8,.2,1);   /* things entering the screen       */
+
+  /* ======================================================================
+     9 · STATES  (every interactive component uses these — see "States" in the style guide)
+     ====================================================================== */
+  --state-hover:    var(--bg-hover);           /* hover on an elevated control (#262626) */
+  --state-hover-subtle: var(--bg-subtle);      /* hover on a row / item on a card        */
+  --state-pressed:  #2E2E2E;                   /* while the mouse is down                */
+  --accent-pressed: #0878C2;                   /* primary button while pressed           */
+  --state-selected: var(--bg-elevated);        /* chosen item: nav pill, segment, chip   */
+  --disabled-opacity: .4;                      /* disabled = same look at 40%, no hover  */
+  --focus-ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent);   /* keyboard focus  */
+  --border-focus:   var(--accent);             /* focus outline for non-text controls (not text inputs) */
+  --caret-a:        var(--text-strong);        /* text caret, 1st blink (white)          */
+  --caret-b:        var(--accent);             /* text caret, 2nd blink (CTA blue)       */
+  --border-error:   var(--status-review);      /* inputs: invalid                         */
+
+  /* ======================================================================
+     10 · VIEWPORT — DESKTOP ONLY
+     Built for desktop (designed at 1280 wide). No mobile layout. Below the
+     minimum width the page scrolls sideways instead of reflowing.
+     Tablet will be added later as its own breakpoint.
+     ====================================================================== */
+  --viewport-design: 1280px;   /* Frame 99 canvas                                */
+  --viewport-min:    1200px;   /* smallest supported window; below = h-scroll    */
+
+  /* ======================================================================
+     LEGACY ALIASES
+     Maps the original prototype's token names onto the semantic tokens
+     above, so the existing 5 pages render in the dark theme with no inline
+     overrides. NEW UI should ignore these and use the semantic tokens.
+     ====================================================================== */
+  --color-primary:var(--accent); --color-primary-text:var(--accent-text); --color-primary-hover:var(--accent-hover);
+  --color-primary-soft:var(--accent-soft); --color-primary-tint:var(--accent-tint);
+  --color-primary-border:var(--accent-border); --color-primary-ink:var(--accent-ink);
+  --color-page:var(--bg-page); --color-surface:var(--bg-surface);
+  --color-surface-subtle:var(--bg-subtle); --color-surface-muted:var(--bg-hover);
+  --color-border:var(--border); --color-border-subtle:var(--border-subtle); --color-separator:var(--separator);
+  --color-text:var(--text); --color-text-muted:var(--text-muted);
+  --color-text-soft:var(--text-soft); --color-text-disabled:var(--text-disabled);
+  /* (--shadow-card / --shadow-pop already have the same names — no alias needed.
+      A self-referencing alias here used to invalidate both shadows.) */
+  --c-plan:var(--status-plan); --c-plan-soft:var(--status-plan-bg);
+  --c-partial:var(--status-partial); --c-partial-soft:var(--status-partial-bg);
+  --c-review:var(--status-review); --c-review-soft:var(--status-review-bg);
+  --c-notobs:var(--status-neutral); --c-notobs-soft:var(--status-neutral-bg);
+  --c-now:var(--now-line);
+  --r-sm:var(--radius-sm); --r-md:var(--radius-md); --r-lg:var(--radius-lg);
+  --r-xl:var(--radius-lg); --r-pill:var(--radius-pill);
+  --ff:var(--font);
+}

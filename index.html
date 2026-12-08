@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squad · Biomechanics · Meridian 3D</title>
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/components.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css?v=78">
+<script src="design-system/format.js"></script>
+<script src="design-system/dropdown.js"></script>
+<script src="design-system/overlay.js"></script>
+<script src="design-system/table.js"></script>
+<script src="design-system/toast.js"></script>
+<script src="data.js?v=78"></script>
+<script src="common.js?v=78"></script>
+<script src="charts.js?v=78"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="skeleton.js?v=78"></script>
+<script src="body3d.js?v=78"></script>
+<script src="clips.js?v=78"></script>
+<script src="findings.js?v=78"></script>
+<script src="attention.js?v=78"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-logo"><img class="logo" src="design-system/assets/meridian-logo-white.svg" alt="Meridian"><span class="pill ver-tag">3D</span></div>
+    <nav class="side-nav">
+      <a class="nav-item active" href="index.html" aria-current="page"><i class="ph ph-users-three"></i>Squad</a>
+      <a class="nav-item" href="players.html" id="navPlayers"><i class="ph ph-user"></i>Players</a>
+      <a class="nav-item" href="sessions.html"><i class="ph ph-calendar-dots"></i>Sessions</a>
+    </nav>
+    <div class="side-foot">
+      <div class="side-user"><span class="avatar">C</span>Coaching staff</div>
+    </div>
+  </aside>
+
+  <main class="page">
+    <header class="app-header">
+      <span class="ctx" id="ctx"></span>
+      <div class="field"><i class="ph ph-magnifying-glass"></i><input class="input filled" id="q" placeholder="Search players" aria-label="Search players"></div>
+    </header>
+
+    <div class="page-head">
+      <div class="ph-row"><h1 class="ph-title" id="title"></h1></div>
+      <span class="ph-sub" id="pageSub"></span>
+    </div>
+
+    <!-- 1 · The session at a glance -->
+    <section class="page-section">
+      <div class="card glance">
+        <div class="kpis" id="kpis"></div>
+        <div class="glance-cond" id="cond"></div>
+      </div>
+    </section>
+
+    <!-- 2 · Who needs a look: one row per player, his one headline, what to do; the rest is on his page -->
+    <section class="page-section">
+      <div class="sec-head"><h2 class="sec-title">Needs a look</h2><span class="soft" id="naNote"></span></div>
+      <div class="card fl-list" id="naList"></div>
+      <div class="fl-calm" id="calm"></div>
+    </section>
+
+    <!-- 3 · The nets -->
+    <section class="page-section">
+      <div class="sec-head"><h2 class="sec-title">The nets</h2><span class="soft">Bowlers stayed in their net; batters P01–P06 rotated through all three</span></div>
+      <div class="grid" id="nets"></div>
+    </section>
+
+    <!-- 4 · Whole squad -->
+    <section class="page-section" id="squadSection">
+      <div class="sec-head"><h2 class="sec-title">All players</h2><span class="soft">Today, and against each player's own camp range</span></div>
+      <div class="filter-bar">
+        <div class="fchips" role="group" aria-label="Role" id="roleChips"></div>
+        <span class="fb-sep"></span>
+        <div class="fchips" role="group" aria-label="Status" id="statusChips"></div>
+        <div class="fb-end"><span id="resultCount"></span><button class="fb-clear" type="button" id="clearBtn" hidden>Clear filters</button></div>
+      </div>
+      <div class="table-wrap">
+        <table class="dtable" data-sortable id="squadTable">
+          <thead><tr>
+            <th class="sortable">Player</th>
+            <th>Net</th>
+            <th class="sortable num">Balls</th>
+            <th class="num">Today</th>
+            <th class="sortable num">False shots</th>
+            <th>Action / technique</th>
+            <th class="sortable num">Bowling load 7:28</th>
+            <th>Running</th>
+            <th class="sortable">Status</th>
+            <th class="col-act"></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="squad.js?v=78"></script>
+</body>
+</html>

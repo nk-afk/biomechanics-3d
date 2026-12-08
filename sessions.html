@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sessions · Biomechanics · Meridian 3D</title>
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/components.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css?v=78">
+<script src="design-system/format.js"></script>
+<script src="design-system/overlay.js"></script>
+<script src="design-system/table.js"></script>
+<script src="design-system/toast.js"></script>
+<script src="data.js?v=78"></script>
+<script src="common.js?v=78"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="skeleton.js?v=78"></script>
+<script src="body3d.js?v=78"></script>
+<script src="clips.js?v=78"></script>
+<script src="charts.js?v=78"></script>
+<script src="findings.js?v=78"></script>
+<script src="attention.js?v=78"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-logo"><img class="logo" src="design-system/assets/meridian-logo-white.svg" alt="Meridian"><span class="pill ver-tag">3D</span></div>
+    <nav class="side-nav">
+      <a class="nav-item" href="index.html"><i class="ph ph-users-three"></i>Squad</a>
+      <a class="nav-item" href="players.html"><i class="ph ph-user"></i>Players</a>
+      <a class="nav-item active" href="sessions.html" aria-current="page"><i class="ph ph-calendar-dots"></i>Sessions</a>
+    </nav>
+    <div class="side-foot">
+      <div class="side-user"><span class="avatar">C</span>Coaching staff</div>
+    </div>
+  </aside>
+
+  <main class="page">
+    <header class="app-header">
+      <span class="ctx" id="ctx"></span>
+    </header>
+
+    <div class="page-head">
+      <div class="ph-row"><h1 class="ph-title">Sessions</h1></div>
+      <span class="ph-sub" id="pageSub"></span>
+    </div>
+
+
+    <section class="page-section">
+      <div class="grid">
+        <div class="card span-8 chart-card">
+          <div class="chart-head">
+            <span class="eyebrow">Players who needed a look<span class="chart-unit">per session · outside their own range or to watch</span></span>
+            <span class="soft" id="chartNote"></span>
+          </div>
+          <div class="barchart sess-chart" id="chart"></div>
+        </div>
+        <div class="card outline span-4 stack" id="next"></div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="sec-head"><h2 class="sec-title" id="reelTitle"></h2><span class="soft" id="reelNote"></span></div>
+      <div id="reel"></div>
+    </section>
+
+    <section class="page-section">
+      <div class="sec-head">
+        <h2 class="sec-title">All sessions</h2>
+        <span class="soft">Select a session to see who was there and who needed a look</span>
+      </div>
+      <div class="table-wrap">
+        <table class="dtable" data-sortable id="sessTable">
+          <thead><tr>
+            <th class="sortable">Session</th>
+            <th class="sortable">Date</th>
+            <th>Type</th>
+            <th class="num">Players</th>
+            <th class="sortable num">Balls bowled</th>
+            <th class="sortable num">Balls faced</th>
+            <th class="sortable num">Needed a look</th>
+            <th class="col-act"></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="drawer lg" id="sessDrawer">
+  <div class="drw-head">
+    <h2 class="drw-title" id="drwTitle"></h2>
+    <button class="icon-btn plain" data-close aria-label="Close"><i class="ph ph-x"></i></button>
+  </div>
+  <div class="drw-body" id="drwBody"></div>
+  <div class="drw-foot" id="drwFoot"></div>
+</dialog>
+
+<script src="sessions.js?v=78"></script>
+</body>
+</html>

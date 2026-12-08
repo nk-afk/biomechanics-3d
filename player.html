@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player · Biomechanics · Meridian 3D</title>
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/components.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css?v=78">
+<script src="design-system/format.js"></script>
+<script src="design-system/overlay.js"></script>
+<script src="design-system/toast.js"></script>
+<script src="data.js?v=78"></script>
+<script src="common.js?v=78"></script>
+<script src="charts.js?v=78"></script>
+<script src="design-system/clip-player.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="skeleton.js?v=78"></script>
+<script src="body3d.js?v=78"></script>
+<script src="footage3d.js?v=78"></script>
+<script src="clips.js?v=78"></script>
+<script src="replayer.js?v=78"></script>
+<script src="kinogram.js?v=78"></script>
+<script src="findings.js?v=78"></script>
+<script src="attention.js?v=78"></script>
+<script src="profile.js?v=78"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-logo"><img class="logo" src="design-system/assets/meridian-logo-white.svg" alt="Meridian"><span class="pill ver-tag">3D</span></div>
+    <nav class="side-nav">
+      <a class="nav-item active" href="index.html" id="navSquad"><i class="ph ph-users-three"></i>Squad</a>
+      <a class="nav-item" href="players.html" id="navPlayers"><i class="ph ph-user"></i>Players</a>
+      <a class="nav-item" href="sessions.html"><i class="ph ph-calendar-dots"></i>Sessions</a>
+    </nav>
+    <div class="side-foot">
+      <div class="side-user"><span class="avatar">C</span>Coaching staff</div>
+    </div>
+  </aside>
+
+  <main class="page">
+    <header class="app-header">
+      <span class="ctx" id="ctx"></span>
+      <div class="field"><i class="ph ph-magnifying-glass"></i><input class="input filled" id="q" placeholder="Go to a player" aria-label="Go to a player" data-tip="Type a name and press Enter" data-tip-pos="bottom"></div>
+    </header>
+
+    <div class="page-head">
+      <a class="back" href="index.html" id="backLink"><i class="ph ph-caret-left"></i>Squad</a>
+      <div class="ph-row">
+        <h1 class="ph-title" id="title"></h1>
+        <div class="ph-actions">
+          <a class="icon-btn" id="prevBtn" href="#" aria-label="Previous player" data-tip="Previous player"><i class="ph ph-caret-left"></i></a>
+          <span class="soft num" id="pos"></span>
+          <a class="icon-btn" id="nextBtn" href="#" aria-label="Next player" data-tip="Next player"><i class="ph ph-caret-right"></i></a>
+        </div>
+      </div>
+      <span class="ph-sub" id="sub"></span>
+    </div>
+
+    <div class="view-bar">
+      <div class="segment" id="viewSeg" role="tablist" aria-label="View">
+        <button class="tab" type="button" role="tab" data-view="profile"><i class="ph ph-identification-card"></i> Profile</button>
+        <button class="tab" type="button" role="tab" data-view="session"><i class="ph ph-video"></i> <span id="sessTabLabel">N04 findings</span></button>
+      </div>
+    </div>
+
+    <!-- His one headline and what to do, above both views -->
+    <div id="focus" class="pl-focus"></div>
+
+    <!-- Profile: the whole player across the camp -->
+    <div id="viewProfile" hidden></div>
+
+    <!-- N04: the session, video first -->
+    <div id="viewSession" hidden>
+    <!-- 1 · The video: one ball, the measure on the figure -->
+    <section class="page-section">
+      <div class="grid">
+        <div class="span-8 hero-col"><div id="hero"></div><div class="card" id="kino"></div></div>
+        <div class="card span-4 stack" id="deliv">
+          <div class="deliv-head">
+            <div class="stack tight">
+              <span class="eyebrow" id="dEyebrow"></span>
+              <h2 class="deliv-title" id="dTitle"></h2>
+              <span class="row-sub" id="dSub"></span>
+            </div>
+            <div class="cluster deliv-nav">
+              <button class="icon-btn" id="dPrev" type="button" aria-label="Previous ball" data-tip="Previous ball"><i class="ph ph-caret-left"></i></button>
+              <button class="icon-btn" id="dNext" type="button" aria-label="Next ball" data-tip="Next ball"><i class="ph ph-caret-right"></i></button>
+            </div>
+          </div>
+          <div class="ball-ctx" id="dCtx"></div>
+          <div class="divider"></div>
+          <div class="chart-head"><span class="eyebrow">At this moment<span class="chart-unit" id="momName"></span></span></div>
+          <div class="mrows" id="momRows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Findings: every report question, answered, with its clip -->
+    <section class="page-section">
+      <div class="sec-head"><h2 class="sec-title">Findings</h2><span class="soft" id="fNote"></span></div>
+      <div class="grid" id="findings"></div>
+    </section>
+
+    <!-- 3 · One finding in full -->
+    <section class="page-section" id="detail">
+      <div class="area-bar"><div class="tabs" role="tablist" id="tabs"></div></div>
+      <div id="section"></div>
+    </section>
+    </div>
+  </main>
+</div>
+<script src="player.js?v=78"></script>
+</body>
+</html>

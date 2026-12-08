@@ -1,0 +1,997 @@
+/* ============================================================================
+   MERIDIAN DESIGN SYSTEM · COMPONENTS
+   ----------------------------------------------------------------------------
+   Atoms & molecules, built ONLY from tokens.css. Link both files, then use the
+   classes below in your markup — no custom CSS, no raw colors needed.
+
+       <link rel="stylesheet" href="design-system/tokens.css">
+       <link rel="stylesheet" href="design-system/components.css">
+       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
+
+   Catalogue (see styleguide.html for live examples + copy-paste snippets):
+     ATOMS      .btn .btn.primary · .input .select · .badge(.plan/.partial/.review)
+                .pill · .chip · .eyebrow · .avatar · .icon-btn · .link · .divider
+     MOLECULES  .card · .stat · .list-row · .tabs/.tab · .toolbar
+                .session-pill · .nav-item · .metric · .thumb
+     STATES     :hover/.is-hover · :active/.is-pressed · :focus-visible/.is-focus · [disabled]
+     FORMS      .form-field(.f-label .f-help .f-error) · .textarea · .check · .radio · .switch
+     OVERLAYS   dialog.dialog · dialog.drawer · [data-tip] tooltip · .popover   (overlay.js)
+     FEEDBACK   .spinner · .skeleton(.sk-*) · .empty · .alert(.info/.success/.warning/.error)
+     DATA       .table-wrap > table.dtable (table.js sorts) · .pagination
+     PAGE       .page-head(.back .crumbs) · .filter-bar · .clip-player (clip-player.js)
+     LAYOUT     .app · .sidebar · .page · .grid · .span-N · .stack
+     CHARTS     .chart-head(.chart-unit) · .legend.row · .legend-dot.series · .bar.nodata · .chart-note
+   ============================================================================ */
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}   /* `hidden` always wins over a component's display */
+
+/* ---- base ---------------------------------------------------------------- */
+body{
+  margin:0;
+  background:var(--bg-page);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:var(--text-base);
+  line-height:var(--leading-normal);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---- typography helpers -------------------------------------------------- */
+.eyebrow{font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft)}
+.eyebrow.hero{color:var(--text-faint)}   /* page-top context label, e.g. "MD-3 · TODAY" (#787878) */
+.title-lg{font-size:var(--text-3xl);font-weight:var(--weight-bold);line-height:var(--leading-tight);letter-spacing:-.02em;color:var(--text);margin:0}
+.title{font-size:var(--text-xl);font-weight:var(--weight-bold);line-height:var(--leading-tight);color:var(--text);margin:0}
+.subtitle{font-size:var(--text-md);color:var(--text-muted)}
+.muted{color:var(--text-muted)}
+.soft{color:var(--text-soft)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---- logo ------------------------------------------------------------------
+   <img class="logo" src="design-system/assets/meridian-logo-white.svg" alt="Meridian">
+   <img class="logo-mark" src="design-system/assets/meridian-mark-white.svg" alt="Meridian">
+   Height only — width follows the artwork's proportions. Never set both. */
+.logo{display:block;height:var(--logo-h);width:auto;flex:none}
+.logo.lg{height:var(--logo-h-lg)}
+.logo-mark{display:block;height:var(--logo-h);width:auto;flex:none}
+/* recolourable version (for docs / special cases): a CSS mask of the artwork */
+.logo-shape{display:block;height:var(--logo-h);aspect-ratio:718.9/134;background:var(--logo-color);
+  -webkit-mask:url(assets/meridian-logo.svg) no-repeat center/contain;mask:url(assets/meridian-logo.svg) no-repeat center/contain}
+
+/* ---- icon (Phosphor) ----------------------------------------------------- */
+i.ph{font-size:var(--icon-md);line-height:1;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;font-style:normal}
+.icon-sm i.ph,i.ph.sm{font-size:var(--icon-sm)}
+.icon-lg i.ph,i.ph.lg{font-size:var(--icon-lg)}
+.icon-xl i.ph,i.ph.xl{font-size:var(--icon-xl)}
+
+/* ==========================================================================
+   ATOMS
+   ========================================================================== */
+
+/* Button — default is SECONDARY. Add .primary for the blue CTA. ----------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+  height:var(--control-h);padding:0 var(--space-4);
+  font-family:var(--font);font-size:var(--text-sm);font-weight:var(--weight-semibold);
+  color:var(--text-button);background:var(--bg-elevated);
+  border:1px solid transparent;border-radius:var(--radius-md);
+  cursor:pointer;white-space:nowrap;transition:background var(--dur-fast) var(--ease);
+}
+.btn:hover{background:var(--bg-hover)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn i.ph{font-size:var(--icon-md);color:currentColor}
+/* primary CTA */
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+/* quiet / borderless */
+.btn.ghost{background:transparent;color:var(--text-muted)}
+.btn.ghost:hover{background:var(--bg-elevated);color:var(--text)}
+/* small */
+.btn.sm{height:34px;padding:0 var(--space-3);font-size:var(--text-xs)}
+
+/* Icon-only button -------------------------------------------------------- */
+.icon-btn{
+  display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);
+  background:var(--bg-elevated);color:var(--text);border:1px solid transparent;
+  border-radius:var(--radius-md);cursor:pointer;transition:background var(--dur-fast) var(--ease);
+}
+.icon-btn:hover{background:var(--bg-hover)}
+.icon-btn.plain{background:transparent;color:var(--text-faint)}
+.icon-btn.plain:hover{background:transparent;color:var(--text)}
+.icon-btn i.ph{font-size:var(--icon-lg)}
+
+/* Input / Select ---------------------------------------------------------- */
+.input,.select{
+  height:var(--control-h);width:100%;padding:0 var(--space-4);
+  font-family:var(--font);font-size:var(--text-sm);color:var(--text);
+  background:var(--bg-elevated);border:1px solid var(--border);
+  border-radius:var(--radius-md);outline:none;
+}
+.input::placeholder{color:var(--text-soft)}
+.input,.textarea{caret-color:var(--caret-a)}
+.select{appearance:none;cursor:pointer;background-image:none}
+/* search field with a leading icon: wrap input in .field */
+.field{position:relative;display:flex;align-items:center}
+.field i.ph{position:absolute;left:var(--space-3);color:var(--text-soft);pointer-events:none;font-size:var(--icon-md)}
+.field .input{padding-left:36px}
+
+/* Badge — status label chip. Default neutral; add a status modifier. ------ */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  height:24px;padding:0 10px;border-radius:var(--radius-sm);
+  font-size:var(--text-xs);font-weight:var(--weight-semibold);
+  color:var(--text-muted);background:var(--bg-subtle);
+}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.plan{color:var(--status-plan);background:var(--status-plan-bg)}
+.badge.partial{color:var(--status-partial);background:var(--status-partial-bg)}
+.badge.review{color:var(--status-review);background:var(--status-review-bg)}
+.badge.neutral{color:var(--status-neutral);background:var(--status-neutral-bg)}
+.badge.warning{color:var(--status-warning);background:var(--status-warning-bg)}
+.badge.no-dot::before{display:none}
+/* availability (Full · Modified · Out) is its own status set — never map it onto plan/partial/review */
+.badge.full{color:var(--avail-full);background:color-mix(in srgb,var(--avail-full) 14%,transparent)}
+.badge.mod{color:var(--avail-mod);background:color-mix(in srgb,var(--avail-mod) 14%,transparent)}
+.badge.out{color:var(--avail-out);background:color-mix(in srgb,var(--avail-out) 14%,transparent)}
+
+/* Pill — rounded label, e.g. a count or tab-like tag ---------------------- */
+.pill{
+  display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;
+  border-radius:var(--radius-pill);font-size:var(--text-sm);font-weight:var(--weight-medium);
+  color:var(--text-muted);background:var(--bg-elevated);
+}
+.pill.accent{color:var(--accent-text);background:var(--accent-soft)}
+
+/* Chip — tiny meta tag ---------------------------------------------------- */
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:var(--text-xs);color:var(--text-soft)}
+
+/* Avatar ------------------------------------------------------------------ */
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--bg-elevated);object-fit:cover;overflow:hidden;display:inline-grid;place-items:center;font-size:var(--text-xs);font-weight:var(--weight-bold);color:var(--text)}
+.avatar.lg{width:56px;height:56px;font-size:var(--text-lg)}
+
+/* Link -------------------------------------------------------------------- */
+.link{color:var(--accent);font-weight:var(--weight-medium);text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.link:hover{color:var(--accent-ink)}
+
+/* Divider ----------------------------------------------------------------- */
+.divider{height:1px;background:var(--separator);border:0;margin:var(--space-4) 0}
+
+/* ==========================================================================
+   MOLECULES
+   ========================================================================== */
+
+/* Card -------------------------------------------------------------------- */
+.card{background:var(--bg-surface);border-radius:var(--radius-lg);box-shadow:none;padding:var(--card-pad)}   /* Frame 99 cards: flat, 12px inner padding (layout token) */
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-4)}
+.card-title{font-size:var(--text-lg);font-weight:var(--weight-bold);color:var(--text);margin:0}
+
+/* Stat bar — label · track · fill · value --------------------------------- */
+.stat{display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:var(--space-4);padding:var(--space-2) 0}
+.stat-label{color:var(--text-muted);font-size:var(--text-base)}
+.stat-track{height:8px;border-radius:var(--radius-pill);background:var(--bg-subtle);overflow:hidden}
+.stat-fill{display:block;height:100%;border-radius:var(--radius-pill);background:var(--accent)}
+.stat-fill.plan{background:var(--status-plan)}
+.stat-fill.partial{background:var(--status-partial)}
+.stat-fill.review{background:var(--status-review)}
+.stat-value{font-weight:var(--weight-bold);font-variant-numeric:tabular-nums;min-width:20px;text-align:right}
+
+/* List row — avatar/leading · body · trailing · chevron ------------------- */
+.list-row{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--bg-surface);cursor:pointer;transition:background var(--dur-fast) var(--ease)}
+.list-row:hover{background:var(--bg-subtle)}
+.list-row .grow{flex:1;min-width:0}
+.row-title,.list-row .row-title{font-weight:var(--weight-semibold);color:var(--text)}   /* usable on its own: title of a static block */
+.row-sub,.list-row .row-sub{font-size:var(--text-sm);color:var(--text-soft)}
+.list-row .chev{color:var(--text-faint);font-size:var(--icon-md)}
+
+/* Tabs -------------------------------------------------------------------- */
+.tabs{display:inline-flex;align-items:center;gap:var(--space-5);border-bottom:1px solid var(--separator)}
+.tab{appearance:none;border:0;background:none;cursor:pointer;font-family:var(--font);font-size:var(--text-base);font-weight:var(--weight-medium);color:var(--text-soft);padding:var(--space-3) 0;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--text-strong);border-bottom-color:var(--accent)}
+.tab .count{color:var(--text-faint)}
+/* segmented (pill) tabs */
+.segment{display:inline-flex;gap:4px;background:var(--bg-subtle);border-radius:var(--radius-md);padding:4px}
+.segment .tab{padding:6px 14px;border:0;border-radius:var(--radius-sm);font-weight:var(--weight-semibold)}
+.segment .tab.active{background:var(--bg-elevated);color:var(--text-strong)}
+
+/* Toolbar — a row that holds title + actions ------------------------------ */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
+.cluster{display:inline-flex;align-items:center;gap:var(--space-3)}
+
+/* Session pill — the "Training F03 ⌄" switcher ---------------------------- */
+.session-switch{display:inline-flex;align-items:center;gap:var(--space-2)}
+.session-switch .nav-arrow{appearance:none;border:0;background:none;color:var(--text-faint);width:30px;height:38px;display:grid;place-items:center;cursor:pointer}
+.session-switch .nav-arrow:hover{color:var(--text)}
+.session-switch .nav-arrow:disabled{color:var(--line-disabled);cursor:default}
+.session-pill{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 16px;background:var(--bg-elevated);border:0;border-radius:var(--radius-md);cursor:pointer;color:var(--text-strong)}
+.session-pill:hover{background:var(--bg-hover)}
+.session-pill .name{font-size:var(--text-xl);font-weight:var(--weight-bold);letter-spacing:-.01em;line-height:1}
+.session-pill i.ph{font-size:var(--icon-lg);color:var(--text-strong)}
+.session-switch .count{color:var(--text-faint);font-weight:var(--weight-medium)}
+
+/* Nav item — sidebar entry ------------------------------------------------ */
+/* Exact SVG: selected item = #1F1F1F pill with #E6E6E6 icon + label;
+   others #6B6B6B. Pill spans the sidebar with 12px insets. */
+.nav-item{display:flex;align-items:center;gap:var(--nav-icon-gap);height:var(--nav-item-h);padding:0 var(--nav-item-pad-x);border-radius:var(--radius-md);color:var(--text-soft);font-size:var(--text-sm);font-weight:var(--weight-medium);text-decoration:none;cursor:pointer}
+.nav-item i.ph{font-size:var(--icon-lg)}
+.nav-item:hover{color:var(--text-button)}
+.nav-item.active{background:var(--bg-elevated);color:var(--text-button)}
+
+/* Sidebar — exact SVG: #101010 panel, 197px wide, 12px inner padding;
+   logo · nav · (bottom) Plan-a-session button + signed-in user. */
+.sidebar{display:flex;flex-direction:column;width:var(--sidebar-w);min-height:520px;padding:var(--sidebar-pad-top) var(--sidebar-pad-x) var(--sidebar-pad-bottom);background:var(--bg-surface)}
+.sidebar .side-logo{display:flex;align-items:center;height:var(--sidebar-logo-h);padding:0 var(--nav-item-pad-x);margin-bottom:var(--sidebar-logo-gap);color:#fff;font-weight:var(--weight-bold);font-size:var(--text-lg)}
+.sidebar .side-nav{display:flex;flex-direction:column;gap:var(--nav-item-gap)}
+.sidebar .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:var(--sidebar-foot-gap)}
+.sidebar .side-foot .btn{width:100%;height:43px}
+.side-user{display:flex;align-items:center;gap:12px;font-size:var(--text-sm);color:var(--text-user)}
+.side-user .avatar{width:24px;height:24px;border-radius:8px;border:1px solid var(--border);background:#C7C7C7}
+.side-user .avatar img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+
+/* Metric — a big number with a label -------------------------------------- */
+.metric .metric-value{font-size:var(--text-3xl);font-weight:var(--weight-bold);color:var(--text-strong);line-height:1}
+.metric .metric-label{font-size:var(--text-sm);color:var(--text-soft);margin-top:var(--space-1)}
+
+/* Thumbnail / clip card --------------------------------------------------- */
+.thumb{position:relative;border-radius:var(--radius-md);overflow:hidden;background:var(--bg-subtle)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb .play{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;color:#fff}
+.thumb .play i.ph{font-size:20px;margin-left:2px}
+.thumb .dur{position:absolute;right:8px;bottom:8px;font-size:var(--text-xs);color:#fff;background:rgba(0,0,0,.6);padding:1px 6px;border-radius:6px}
+
+/* ==========================================================================
+   DASHBOARD COMPONENTS  (from the Coach Home design)
+   ========================================================================== */
+
+/* KPI group — big coloured number + caption (22 AVAILABLE · 2 MODIFIED …) --- */
+.kpis{display:flex;gap:var(--space-8);flex-wrap:wrap}
+.kpi .kpi-num{font-size:var(--text-2xl);font-weight:var(--weight-bold);line-height:1;color:var(--text-strong);font-variant-numeric:tabular-nums}
+.kpi .kpi-label{font-size:var(--text-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft);margin-top:6px}
+.kpi.ok   .kpi-num{color:var(--status-plan)}
+.kpi.warn .kpi-num{color:var(--status-partial)}
+.kpi.bad  .kpi-num{color:var(--kpi-out)}      /* #FF4747 */
+.kpi.info .kpi-num{color:var(--kpi-review)}   /* #4066FF */
+
+/* Status tag — tiny uppercase OUTLINE pill (CONFIRMED / OPEN) --------------
+   Exact SVG: 16px tall, r4, 1px border in the text colour, NO fill. */
+.tag{display:inline-flex;align-items:center;height:16px;padding:0 5px;border-radius:4px;font-size:9px;font-weight:var(--weight-semibold);letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;background:transparent;color:var(--text-muted)}
+.tag.confirmed{color:var(--status-plan)}     /* #80D78A */
+.tag.open{color:var(--series-orange)}        /* #FC7D52 */
+.tag.flag{color:var(--status-review)}
+
+/* Progress with target tick — Session targets (Distance 97% · High-speed 109%)
+   Exact SVG: 4px #252525 track, solid fill, 1×13 #D9D9D9 tick.
+   Colour the fill with a .c-* class (Distance c-indigo, High-speed c-orange,
+   Sprint c-purple). Mark a past-target value with .p-val.over. ------------ */
+.progress-row{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:10px}
+.progress-row .p-label{color:var(--text-soft);font-size:var(--text-sm)}
+.progress-row .p-val{font-weight:var(--weight-semibold);font-variant-numeric:tabular-nums;font-size:var(--text-sm);color:var(--text)}
+.progress-row .p-val.over{color:var(--series-orange)}
+.progress{grid-column:1 / -1;position:relative;height:4px;border-radius:2px;background:var(--track)}
+.progress .p-fill{display:block;height:100%;border-radius:2px;background:var(--c,var(--accent))}
+.progress .p-target{position:absolute;top:-5px;width:1px;height:13px;border-radius:.5px;background:var(--marker)}
+.target-note{display:flex;align-items:center;gap:8px;font-size:var(--text-xs);color:var(--text-soft)}
+.target-note::before{content:"";width:1px;height:12px;background:var(--marker)}
+/* outline-only card (Session targets): no fill, hairline border */
+.card.outline{background:transparent;box-shadow:none;border:1px solid var(--separator)}
+
+/* Mini bar chart — value labels on top, one bar can be .active ------------- */
+/* Exact SVG (Weekly microcycle): bars #2F2F2F, r12, 22px gaps; selected bar
+   #009CFF with its value + day name in #E9E9E9; peak/match bar via .c-orange.
+   Label = <span class="bar-lbl"><b>Wed</b>MD-3</span> */
+.barchart{display:flex;align-items:flex-end;gap:var(--bar-gap,22px)}
+.barchart .bar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.barchart .bar .bar-val{font-size:var(--text-xs);color:var(--text-soft);font-variant-numeric:tabular-nums}
+.barchart .bar .bar-col{width:100%;border-radius:12px;background:var(--c,var(--bar-base));min-height:4px}
+.barchart .bar.active .bar-col{background:var(--c,var(--accent))}
+.barchart .bar .bar-lbl{font-size:var(--text-xs);color:var(--text-soft);text-align:center;line-height:1.35;margin-top:6px}
+.barchart .bar .bar-lbl b{display:block;font-weight:var(--weight-medium);color:var(--text-soft)}
+.barchart .bar.active .bar-val,.barchart .bar.active .bar-lbl b{color:var(--text-highlight)}
+
+/* Radial / donut progress — set --val (0-100); segmented via inline conic -- */
+.radial{position:relative;width:var(--size,72px);height:var(--size,72px)}
+.radial .ring{width:100%;height:100%;border-radius:50%;
+  background:conic-gradient(var(--accent) calc(var(--val,0)*1%), var(--bg-subtle) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 8px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 8px))}
+.radial .r-val{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.radial .r-val b{font-size:var(--text-md);font-weight:var(--weight-bold);color:var(--text-strong)}
+.radial .r-val span{font-size:10px;color:var(--text-soft)}
+
+/* Squad donut — exact SVG: 62px, ~5px ring, navy/green/red segments.
+   Set the three shares (they should add to 100): --full --mod --out.
+   Segments run clockwise from 12 o'clock: full → modified → out. */
+.donut{--full:77.7;--mod:13.8;--out:8.5;position:relative;width:62px;height:62px;flex:none}
+.donut .ring{width:100%;height:100%;border-radius:50%;
+  background:conic-gradient(var(--squad-full) 0 calc(var(--full)*1%),
+                            var(--squad-mod) 0 calc((var(--full) + var(--mod))*1%),
+                            var(--squad-out) 0 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4.8px),#000 calc(100% - 4.8px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 4.8px),#000 calc(100% - 4.8px))}
+.donut .d-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.donut .d-val b{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text)}
+.donut .d-val span{font-size:8px;color:var(--text-soft)}
+
+/* Sparkline — tiny bar group; set each bar height inline ------------------- */
+/* Exact SVG (squad list): 4px bars, 2px gaps, r1, #2F2F2F; the latest
+   (last) bar is #009CFF. Add .flat to keep every bar the same colour. */
+.sparkline{display:inline-flex;align-items:flex-end;gap:2px;height:22px}
+.sparkline i{width:4px;min-height:2px;border-radius:1px;background:var(--c,var(--bar-base))}
+.sparkline:not(.flat) i:last-child{background:var(--accent)}
+.sparkline.accent i{background:var(--accent)}
+.sparkline.ok i{background:var(--status-plan)}
+
+/* Legend — marker · "Label · count" (squad status) -------------------------
+   Exact SVG: 10px markers — circle = full, rounded square = modified,
+   dash = out — in the squad colours; label + count in --text-soft. */
+.legend{display:flex;flex-direction:column;gap:10px}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:var(--text-xs);color:var(--text-soft)}
+.legend-dot{width:10px;height:10px;border-radius:50%;background:var(--squad-full);flex:none}
+.legend-dot.full{background:var(--squad-full)}
+.legend-dot.mod{background:var(--squad-mod);border-radius:3px}
+.legend-dot.out{background:var(--squad-out);height:2px;border-radius:1px}
+.legend-item .count{color:inherit;font-variant-numeric:tabular-nums}
+.legend-item .count::before{content:"·";margin:0 4px}
+
+/* Session chip — icon + text (Pitch 2 10:30 · Gym 15:00) ------------------- */
+.session-chip{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-sm);color:var(--text-muted)}
+.session-chip i.ph{font-size:var(--icon-md);color:var(--text-soft)}
+
+/* Review row — exact SVG: #101010 tile (r12, 10px pad), 58×34 thumb (r4)
+   with a #121212/86% duration chip, title + OUTLINE status tag, meta, and
+   (when open) three equal OUTLINED buttons filling the row. -------------- */
+.review-list{display:flex;flex-direction:column;gap:8px}
+.review-row{display:grid;grid-template-columns:58px 1fr;column-gap:12px;padding:10px;border-radius:12px;background:var(--bg-surface)}
+.review-row .rr-thumb{position:relative;width:58px;height:34px;border-radius:4px;overflow:hidden;background:var(--bg-subtle)}
+.review-row .rr-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.review-row .rr-thumb .dur{position:absolute;right:2px;bottom:2px;height:14px;padding:0 4px;border-radius:4px;background:rgba(18,18,18,.86);font-size:9px;line-height:14px;color:var(--text);font-variant-numeric:tabular-nums}
+.review-row .rr-body{min-width:0;padding-top:1px}
+.review-row .rr-title{display:flex;align-items:center;gap:8px;font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--text)}
+.review-row .rr-meta{font-size:10px;color:var(--text-soft);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.review-row .rr-actions{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:14px}
+.rr-btn{appearance:none;cursor:pointer;height:27px;border-radius:var(--radius-md);border:1px solid var(--chip-border);background:transparent;
+  font-family:var(--font);font-size:var(--text-xs);font-weight:var(--weight-medium);color:var(--text-chip)}
+.rr-btn:hover{color:var(--text);border-color:var(--border)}
+
+/* Availability matrix — exact SVG: 10px markers on a 28px column / 24px row
+   pitch. full = #37B36B circle · modified = #BE883B rounded square (r3) ·
+   unavailable = #C85D5D 10×2 dash. -------------------------------------- */
+.avail{display:grid;grid-template-columns:auto repeat(6,28px);row-gap:12px;align-items:center;justify-items:center}
+.avail .a-head{font-size:var(--text-xs);color:var(--text-soft)}
+.avail .a-name{justify-self:start;padding-right:16px;font-size:var(--text-xs);color:var(--text);white-space:nowrap}
+.avail .a-dot{width:10px;height:10px;border-radius:50%;background:var(--avail-full)}
+.avail .a-dot.full{background:var(--avail-full)}
+.avail .a-dot.mod{background:var(--avail-mod);border-radius:3px}
+.avail .a-dot.out{height:2px;border-radius:1px;background:var(--avail-out)}
+.avail-legend{display:flex;gap:16px;font-size:var(--text-xs);color:var(--text-soft)}
+.avail-legend span{display:inline-flex;align-items:center;gap:6px}
+.avail-legend i{width:10px;height:10px;border-radius:50%;background:var(--avail-full)}
+.avail-legend i.mod{background:var(--avail-mod);border-radius:3px}
+.avail-legend i.out{height:2px;border-radius:1px;background:var(--avail-out)}
+
+/* Heat-map table — exact SVG: LIGHT cells 42×22, r4, 2px gaps, dark #303030
+   numbers. 8 steps h1 (lowest, dusty pink) → h8 (highest, green). ------- */
+.heatmap{border-collapse:separate;border-spacing:2px;font-size:var(--text-xs)}
+.heatmap th{font-size:var(--text-xs);color:var(--text-soft);font-weight:var(--weight-regular);padding:0 0 6px;text-align:center}
+.heatmap .h-row{color:var(--text);font-weight:var(--weight-medium);text-align:left;padding-right:12px;white-space:nowrap}
+.heatmap td.cell{width:42px;height:22px;padding:0;text-align:center;border-radius:4px;color:var(--heat-ink);font-variant-numeric:tabular-nums;background:var(--heat-3)}
+.heatmap td.h1{background:var(--heat-1)}  .heatmap td.h2{background:var(--heat-2)}
+.heatmap td.h3{background:var(--heat-3)}  .heatmap td.h4{background:var(--heat-4)}
+.heatmap td.h5{background:var(--heat-5)}  .heatmap td.h6{background:var(--heat-6)}
+.heatmap td.h7{background:var(--heat-7)}  .heatmap td.h8{background:var(--heat-8);color:var(--text)}
+.heat-scale{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--text-chip)}
+.heat-scale i{width:79px;height:3px;border-radius:1.5px;background:var(--grad-diverge)}
+.heat-scale.occupancy i{background:var(--grad-occupancy)}   /* pitch legend: ATTACK ▬ HIGH OCCUPANCY */
+
+/* Drill tile — name · duration / metric / 2px coloured bar -----------------
+   Exact SVG: 126×52, #0E0E0E fill, 1px #202020 line; radius 12 (owner rule — the SVG draws r10);
+   bar = 2px on #1B1B1B track. Put the drill's colour on the tile:
+   <div class="drill c-teal"> (fill width set inline, default 52%). */
+.drill{position:relative;display:grid;grid-template-columns:1fr auto;align-items:start;column-gap:4px;
+  width:126px;height:52px;padding:7px 10px 0;
+  background:var(--bg-inset);border:1px solid var(--border-inset);border-radius:var(--radius-md)}
+.drill .d-name{font-size:10px;line-height:1.3;color:var(--text-soft)}
+.drill .d-dur{font-size:10px;line-height:1.3;color:var(--text-muted);font-variant-numeric:tabular-nums;text-align:right}
+/* metric + bar are pinned to the bottom, so a wrapped name's 2nd line sits beside the metric (as in the design) */
+.drill .d-metric{position:absolute;right:10px;bottom:12px;font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--text);font-variant-numeric:tabular-nums;line-height:1}
+.drill .d-metric small{font-size:10px;font-weight:var(--weight-regular);color:var(--text-soft);margin-left:2px}
+.drill .d-bar{position:absolute;left:10px;right:10px;bottom:8px;height:2px;border-radius:1px;background:var(--track-thin)}
+.drill .d-fill{height:100%;width:52%;border-radius:1px;background:var(--c,var(--series-blue))}
+.drills{display:flex;flex-direction:column;gap:10px}
+
+/* ==========================================================================
+   DATA-VIZ : bar colours + stacked bar
+   Add a .c-* colour class to any coloured fill: .bar-col, .p-fill,
+   .stat-fill, a .stackbar segment, or .sparkline. Default is --series-blue.
+   ========================================================================== */
+/* A .c-* class just sets --c; every bar type reads it. It inherits, so it can
+   go on the fill itself OR on its card/row (e.g. <div class="drill c-teal">). */
+.c-blue{--c:var(--series-blue)}       .c-indigo{--c:var(--series-indigo)}   .c-purple{--c:var(--series-purple)}
+.c-magenta{--c:var(--series-magenta)} .c-teal{--c:var(--series-teal)}       .c-mint{--c:var(--series-mint)}
+.c-green{--c:var(--series-green)}     .c-salmon{--c:var(--series-salmon)}   .c-amber{--c:var(--series-amber)}
+.c-orange{--c:var(--series-orange)}   .c-red{--c:var(--series-red)}
+/* gradient fills (use on .p-fill or a swatch) */
+.p-fill.grad{background:var(--grad-bar)}
+.p-fill.grad-diverge{background:var(--grad-diverge)}
+
+/* Stacked bar — one track split into coloured segments; widths set inline -- */
+.stackbar{display:flex;height:8px;border-radius:var(--radius-pill);overflow:hidden;background:var(--bg-subtle)}
+.stackbar.lg{height:12px}
+.stackbar>span{height:100%;background:var(--c)}
+/* status segments (same meaning as the donut) */
+.stackbar>.full{background:var(--squad-full)}
+.stackbar>.mod{background:var(--squad-mod)}
+.stackbar>.out{background:var(--squad-out)}
+
+/* Filter chips — outlined pills, one selected (Personal / Position / Match …)
+   Selected = filled --bg-elevated; others = 1px --chip-border outline. ----- */
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{appearance:none;cursor:pointer;font-family:var(--font);font-size:var(--text-xs);font-weight:var(--weight-medium);
+  height:23px;padding:0 9px;border-radius:var(--radius-sm);
+  background:transparent;color:var(--text-chip);border:1px solid var(--chip-border)}
+.fchip:hover{color:var(--text)}
+.fchip.active{background:var(--bg-elevated);color:var(--text);border-color:transparent}
+.fchip.md{height:27px;padding:0 11px}   /* Pitch-intelligence size (Heat / Paths / Intensity) */
+
+/* Benchmark rows — label · value + delta · gradient bar with target marker --
+   The gradient lives on .b-fill so it spans the FILLED length (exact SVG). */
+.bench{display:flex;flex-direction:column;gap:var(--space-5)}
+.bench-row{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:10px}
+.bench-row .b-label{font-size:var(--text-sm);color:var(--text-soft)}
+.bench-row .b-val{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text);font-variant-numeric:tabular-nums}
+.bench-row .b-val .delta{color:var(--status-plan);font-weight:var(--weight-medium);margin-left:4px}
+.bench-row .b-val .delta.down{color:var(--status-review)}
+.b-bar{grid-column:1 / -1;position:relative;height:4px;border-radius:2px;background:var(--track)}
+.b-fill{height:100%;border-radius:2px;background:var(--c,var(--grad-bar))}
+.b-mark{position:absolute;top:-5px;width:1px;height:13px;border-radius:.5px;background:var(--marker)}
+.bench-note{display:flex;align-items:center;gap:8px;font-size:var(--text-xs);color:var(--text-soft)}
+.bench-note::before{content:"";width:1px;height:12px;background:var(--marker)}
+
+/* Colour-scale swatch bar — shows a full gradient (for docs / legends) ----- */
+.scalebar{height:10px;border-radius:var(--radius-pill);background:var(--grad-diverge)}
+.scalebar.occupancy{background:var(--grad-occupancy)}
+.scalebar.bar{background:var(--grad-bar)}
+
+/* ==========================================================================
+   COACH HOME — remaining Frame 99 components (exact SVG values)
+   ========================================================================== */
+
+/* Outline pill — e.g. "Match Day" chip: fully round, 23px, #424242 line --- */
+.pill.outline{height:23px;padding:0 10px;font-size:var(--text-xs);background:transparent;border:1px solid var(--pill-border);color:var(--text-soft)}
+.pill.outline i.ph{font-size:var(--icon-sm)}
+
+/* Status dot — 6px, squad colours (full / mod / out) ---------------------- */
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--squad-full);flex:none}
+.status-dot.mod{background:var(--squad-mod)}
+.status-dot.out{background:var(--squad-out)}
+
+/* Squad player row — # · name / position · sparkline · status dot --------
+   Exact SVG: number + position #6B6B6B, name #ECECEC, 36px row pitch. */
+.player-list{display:flex;flex-direction:column;gap:12px}
+.player-row{display:grid;grid-template-columns:20px 1fr auto 6px;align-items:center;column-gap:8px;min-height:24px}
+.player-row .pr-num{font-size:var(--text-xs);color:var(--text-soft);font-variant-numeric:tabular-nums}
+.player-row .pr-name{font-size:var(--text-xs);color:var(--text);line-height:1.25}
+.player-row .pr-sub{font-size:10px;color:var(--text-soft);line-height:1.25}
+
+/* Training-load chart — 14 thin bars over an "optimal band" --------------
+   Exact SVG: bars #2F2F2F r2 with 8px gaps, spike .c-orange, today
+   .c-blue; band = #80D78A at 14% with dashed #80D78A edges. Set each bar's
+   height and the band's bottom/height inline (px of a 110px plot). */
+.load-head{display:flex;justify-content:space-between;align-items:center}
+.acwr{font-size:var(--text-xs);color:var(--text-soft)}
+.acwr b{color:var(--status-plan);font-weight:var(--weight-semibold);margin-left:4px}
+.load-val{font-size:var(--text-xl);font-weight:var(--weight-semibold);color:var(--text);line-height:1}
+.load-val small{font-size:var(--text-xs);font-weight:var(--weight-regular);color:var(--text-soft);margin-left:6px}
+.loadchart{position:relative;height:110px;display:flex;align-items:flex-end;gap:8px}
+.loadchart .lc-bar{position:relative;z-index:var(--z-raised);flex:1;min-height:3px;border-radius:2px;background:var(--c,var(--bar-base))}
+.loadchart .lc-band{position:absolute;left:0;right:0;z-index:0;background:rgba(128,215,138,.14);
+  border-top:1px dashed var(--status-plan);border-bottom:1px dashed var(--status-plan)}
+.load-axis{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--text-soft)}
+
+/* App header — page context · search · action -------------------------- */
+.app-header{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-3);min-height:var(--header-h)}
+.app-header .ctx{font-size:var(--text-sm);color:var(--text-button);margin-right:8px;white-space:nowrap}
+.app-header .field{width:240px}
+.input.filled{border-color:transparent}
+
+/* Greeting / next-session block (top-left card of Coach Home) ------------ */
+.greeting{display:flex;flex-direction:column}
+.greeting .g-title{font-size:var(--text-2xl);font-weight:var(--weight-semibold);color:var(--text);margin:8px 0 28px;letter-spacing:-.01em}
+.next-session{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:8px}
+.next-session .ns-name{font-size:var(--text-lg);font-weight:var(--weight-semibold);color:var(--text)}
+.next-session .ns-sub{font-size:10px;color:var(--text-soft);margin-top:3px}
+.greeting .btn{align-self:flex-start;margin-top:24px}
+
+/* Pitch panel — exact SVG: 335×250, #101010, r12; field lines white @50%,
+   0.78px; heat = assets/pitch-heat.png (extracted from the SVG). The
+   field + heat are one inline <svg> — copy it from the style guide. */
+.pitch-panel{position:relative;width:335px;height:250px;border-radius:12px;overflow:hidden;background:var(--bg-surface)}
+.pitch-panel > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pitch-panel .pitch-dir{position:absolute;top:16px;right:44px;font-size:9px;letter-spacing:.04em;color:var(--text-chip)}
+.pitch-panel .heat-scale{position:absolute;left:39px;bottom:15px;font-size:9px;letter-spacing:.04em}
+
+/* ==========================================================================
+   CALENDAR
+   ========================================================================== */
+
+/* Date picker — trigger + month popover. Behaviour comes from datepicker.js:
+   <div class="datepicker" data-datepicker data-value="2026-10-07"> + a .dp-trigger.
+   Trigger styles: plain (default, for page headers) or .dp-field (form input look). */
+.datepicker{position:relative;display:inline-flex}
+.dp-trigger{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:0;border-radius:var(--radius-md);
+  background:transparent;font-family:var(--font);font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text);cursor:pointer;white-space:nowrap}
+.dp-trigger:hover,.datepicker.open .dp-trigger{background:var(--bg-subtle)}
+.dp-trigger i.ph{font-size:var(--icon-md);color:var(--text-soft)}
+.dp-trigger .dp-caret{font-size:var(--icon-sm);transition:transform var(--dur-fast) var(--ease)}
+.datepicker.open .dp-caret{transform:rotate(180deg)}
+.dp-trigger.dp-field{height:var(--control-h);min-width:200px;justify-content:flex-start;padding:0 14px;background:var(--bg-elevated);border:1px solid var(--border);font-weight:var(--weight-medium)}
+.dp-trigger.dp-field .dp-caret{margin-left:auto}
+.dp-trigger.dp-field:hover,.datepicker.open .dp-trigger.dp-field{background:var(--bg-elevated);border-color:var(--accent)}
+.dp-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:var(--z-menu);width:296px;padding:14px;background:var(--bg-surface);
+  border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop)}
+.dp-pop[hidden]{display:none}
+.datepicker[data-align="right"] .dp-pop{left:auto;right:0}
+.dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.dp-my{font-size:var(--text-base);font-weight:var(--weight-bold);color:var(--text)}
+.dp-nav{display:flex;gap:4px}
+.dp-arrow{width:28px;height:28px;border:0;background:none;border-radius:var(--radius-sm);color:var(--text-soft);display:grid;place-items:center;cursor:pointer}
+.dp-arrow:hover{background:var(--bg-subtle);color:var(--text)}
+.dp-arrow i.ph{font-size:var(--icon-md)}
+.dp-dow,.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dp-dow{margin-bottom:3px}
+.dp-dow span{text-align:center;font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);color:var(--text-soft);padding:4px 0}
+.dp-cell{aspect-ratio:1;border:0;background:none;border-radius:var(--radius-sm);font-family:var(--font);font-size:var(--text-sm);font-weight:var(--weight-medium);
+  color:var(--text);cursor:pointer;display:grid;place-items:center;position:relative;font-variant-numeric:tabular-nums}
+.dp-cell:hover{background:var(--bg-subtle)}
+.dp-cell.out{color:var(--text-disabled)}
+.dp-cell.disabled{color:var(--text-disabled);opacity:.4;cursor:default;pointer-events:none}
+.dp-cell.today{font-weight:var(--weight-bold)}
+.dp-cell.today::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--status-plan)}
+.dp-cell.sel{background:var(--accent);color:var(--on-accent);font-weight:var(--weight-semibold)}
+.dp-cell.sel:hover{background:var(--accent-hover)}
+.dp-cell.sel.today::after{background:var(--on-accent)}
+.dp-cell:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dp-foot{display:flex;justify-content:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--separator)}
+.dp-today{border:0;background:none;color:var(--accent);font-family:var(--font);font-size:var(--text-sm);font-weight:var(--weight-semibold);cursor:pointer;padding:5px 10px;border-radius:var(--radius-sm)}
+.dp-today:hover{background:var(--accent-soft)}
+
+/* Day strip — the week selector from the Gym page (Mon 5 · Tue 6 · Wed 7 …) */
+.daystrip{display:flex;flex-wrap:wrap;align-items:center;gap:4px;row-gap:8px}   /* wraps the date picker onto its own line when narrow */
+.daystrip .ds-today{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:var(--accent);font-family:var(--font);font-size:var(--text-sm);font-weight:var(--weight-semibold);padding:7px 10px;border-radius:var(--radius-sm);cursor:pointer}
+.daystrip .ds-today:hover{background:var(--bg-subtle)}
+.daystrip .ds-arrow{width:28px;height:40px;border:0;background:none;color:var(--text-soft);display:grid;place-items:center;border-radius:var(--radius-sm);cursor:pointer}
+.daystrip .ds-arrow:hover{background:var(--bg-subtle);color:var(--text)}
+/* .ds-main groups Today · arrows · days so they stay on one row; only the
+   date picker (a sibling) wraps to the next line when space runs out. */
+.daystrip .ds-main{display:flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto}
+.days{display:flex;gap:6px;margin:0 8px;min-width:0}
+.day{width:56px;min-width:44px;flex:0 1 56px;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:var(--radius-md);background:none;border:1px solid transparent;cursor:pointer;font-family:var(--font)}
+.day:hover{background:var(--bg-subtle)}
+.day .dow{font-size:var(--text-eyebrow);font-weight:var(--weight-medium);color:var(--text-soft)}
+.day .dnum{font-size:var(--text-lg);font-weight:var(--weight-semibold);color:var(--text);font-variant-numeric:tabular-nums;line-height:1.1}
+.day.sel{background:var(--accent-tint)}
+.day.sel .dow{color:var(--text)}
+.day.sel .dnum{color:var(--accent-text);font-weight:var(--weight-bold)}
+.day.future{opacity:.55;pointer-events:none}
+.day.future .dnum{color:var(--text-disabled)}
+
+/* Week calendar — REFERENCE layout of the Home "This week" grid ----------
+   Hours run down; one column per day. Place a session with inline
+   top = (start − first hour) × --cal-hour, height = duration × --cal-hour. */
+.weekcal{background:var(--bg-surface);border-radius:var(--radius-lg);overflow:hidden}
+.wc-row,.wc-body{display:grid;grid-template-columns:52px repeat(7,1fr)}
+.wc-head{border-bottom:1px solid var(--separator)}
+.wc-dayh{border-left:1px solid var(--separator);display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0 9px}
+.wc-dow{font-size:var(--text-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft);font-weight:var(--weight-semibold)}
+.wc-date{height:28px;display:grid;place-items:center;font-size:var(--text-md);font-weight:var(--weight-bold);color:var(--text);line-height:1;font-variant-numeric:tabular-nums}
+.wc-date.today{width:28px;border-radius:50%;background:var(--accent);color:var(--on-accent)}
+.wc-adev{align-self:stretch;margin:2px 6px 0;padding:3px 6px 5px;white-space:nowrap;border-radius:8px 8px 0 0;background:var(--bg-subtle);font-size:10px;color:var(--text-soft);display:flex;align-items:center;justify-content:center;gap:4px}
+.wc-body{position:relative}
+.wc-gutter{position:relative}
+.wc-hr{position:absolute;right:8px;margin-top:4px;font-size:10px;color:var(--text-soft);font-variant-numeric:tabular-nums}
+.wc-day{position:relative;border-left:1px solid var(--separator);
+  background-image:repeating-linear-gradient(to bottom,var(--border-subtle) 0,var(--border-subtle) 1px,transparent 1px,transparent var(--cal-hour))}
+.wc-day.rest{background-image:none}
+.wc-day.rest::before{content:"";position:absolute;top:0;left:6px;right:6px;bottom:0;border-radius:0 0 8px 8px;background-color:var(--bg-subtle);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.06) 1px,transparent 1px,transparent 8px)}
+.wc-ev{position:absolute;left:5px;right:5px;min-height:26px;overflow:hidden;padding:5px 7px 5px 10px;border-radius:7px 0 0 7px;background:var(--cal-gym-bg);text-decoration:none}
+.wc-ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cal-gym-accent)}
+.wc-ev.pitch{background:var(--cal-pitch-bg)} .wc-ev.pitch::before{background:var(--cal-pitch-accent)}
+.wc-ev.match{background:var(--cal-match-bg)} .wc-ev.match::before{background:var(--cal-match-accent)}
+.wc-ev.past{opacity:.6}
+.wc-ev .ev-title{font-size:11.5px;font-weight:var(--weight-bold);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.wc-ev .ev-time{font-size:10px;color:var(--text-soft);font-variant-numeric:tabular-nums;margin-top:1px}
+.wc-now{position:absolute;left:0;right:0;height:2px;background:var(--now-line);z-index:var(--z-raised)}
+.wc-now::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--now-line)}
+
+/* ==========================================================================
+   OVERLAYS — dropdown + toast   (behaviour: dropdown.js, toast.js)
+   ========================================================================== */
+
+/* Dropdown — trigger + floating menu of options --------------------------
+   Select:      <div class="dropdown" data-dropdown data-value="all"> …options with data-value
+   Action menu: <div class="dropdown" data-dropdown="menu"> …options fire a "select" event */
+.dropdown{position:relative;display:inline-flex}
+.dd-btn{display:inline-flex;align-items:center;gap:8px;height:var(--control-h);padding:0 12px 0 14px;
+  background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-md);
+  font-family:var(--font);font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text);cursor:pointer;white-space:nowrap}
+.dd-btn:hover{border-color:var(--text-disabled)}
+.dropdown.open .dd-btn{border-color:var(--accent)}
+.dd-btn i.ph{font-size:var(--icon-md);color:var(--text-soft)}
+.dd-btn .dd-caret{margin-left:2px;font-size:var(--icon-sm);transition:transform var(--dur-fast) var(--ease)}
+.dropdown.open .dd-caret{transform:rotate(180deg)}
+.dd-btn.wide{min-width:220px;justify-content:space-between}
+.dd-btn.plain{height:36px;padding:0 10px;background:transparent;border-color:transparent}
+.dd-btn.plain:hover,.dropdown.open .dd-btn.plain{background:var(--bg-subtle);border-color:transparent}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:var(--z-menu);min-width:100%;max-height:320px;overflow:auto;padding:6px;
+  background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop)}
+.dd-menu[hidden]{display:none}
+.dd-menu.right,.dropdown[data-align="right"] .dd-menu{left:auto;right:0}
+.dd-menu.up{top:auto;bottom:calc(100% + 6px)}
+.dd-opt{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:var(--radius-sm);background:none;
+  font-family:var(--font);font-size:var(--text-sm);color:var(--text);text-align:left;white-space:nowrap;cursor:pointer}
+.dd-opt i.ph{font-size:var(--icon-md);color:var(--text-soft)}
+.dd-opt:hover,.dd-opt:focus-visible{background:var(--bg-subtle);outline:none}
+.dd-opt .dd-sub{margin-left:auto;padding-left:16px;font-size:var(--text-xs);color:var(--text-soft)}
+.dd-opt.on{background:var(--accent-soft);color:var(--accent-text);font-weight:var(--weight-semibold)}
+.dd-opt.on::after{content:"";margin-left:auto;width:14px;height:14px;flex:none;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32Z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.dd-opt.on .dd-sub{display:none}
+.dd-opt.danger,.dd-opt.danger i.ph{color:var(--status-review)}
+.dd-opt[disabled]{opacity:.45;cursor:default;pointer-events:none}
+.dd-sep{height:1px;margin:6px 4px;background:var(--separator)}
+.dd-group{padding:8px 10px 4px;font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-faint)}
+
+/* Toast — brief confirmation at the bottom of the screen -----------------
+   Show from JS:  MeridianToast.show('Session saved', {type:'success', action:{label:'Undo', onClick}})
+   Types: success (green icon) · error (red) · info (blue) · none. Auto-dismiss ~3s, pauses on hover. */
+.toast-stack{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:var(--z-toast);display:flex;flex-direction:column-reverse;align-items:center;gap:8px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;min-height:44px;max-width:min(480px,calc(100vw - 32px));padding:10px 12px 10px 14px;
+  background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-pop);
+  font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text);pointer-events:auto;
+  opacity:0;transform:translateY(12px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.toast.show{opacity:1;transform:none}
+.toast .t-ic{font-size:18px;flex:none;color:var(--text-soft)}
+.toast.success .t-ic{color:var(--status-plan)}
+.toast.error .t-ic{color:var(--status-review)}
+.toast.info .t-ic{color:var(--accent)}
+.toast .t-msg{flex:1;min-width:0;line-height:1.35}
+.toast .t-act{flex:none;border:0;background:none;padding:4px 6px;border-radius:var(--radius-sm);font-family:var(--font);font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--accent);cursor:pointer}
+.toast .t-act:hover{background:var(--accent-soft)}
+.toast .t-close{flex:none;width:24px;height:24px;display:grid;place-items:center;border:0;background:none;border-radius:6px;color:var(--text-soft);cursor:pointer}
+.toast .t-close:hover{background:var(--bg-hover);color:var(--text)}
+.toast.static{opacity:1;transform:none}   /* for docs: a toast shown in-place, not floating */
+
+
+/* ==========================================================================
+   LAYOUT & GRID  — the page frame every screen uses (tokens: 4b in tokens.css)
+   <div class="app">  <aside class="sidebar">…</aside>
+     <main class="page">  <header class="app-header">…</header>
+       <div class="grid"> <div class="card span-6">…</div> … </div>
+   ========================================================================== */
+.app{display:flex;min-height:100vh;background:var(--bg-page)}
+.app > .sidebar{position:sticky;top:0;height:100vh;flex:none}
+.page{flex:1;min-width:0;padding:var(--page-pad-top) var(--page-pad-x) var(--space-8)}
+.page > .app-header{margin-bottom:var(--header-gap)}
+.grid{display:grid;grid-template-columns:repeat(var(--grid-cols),minmax(0,1fr));gap:var(--grid-gap)}
+.grid + .grid, .page-section + .page-section{margin-top:var(--group-gap)}
+.span-12{grid-column:span 12}.span-9{grid-column:span 9}.span-8{grid-column:span 8}.span-7{grid-column:span 7}
+.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-3{grid-column:span 3}
+.stack{display:flex;flex-direction:column;gap:var(--stack-gap)}      /* blocks inside a card */
+.stack.tight{gap:var(--label-gap)}
+/* DESKTOP ONLY: no reflow. Below --viewport-min the page scrolls sideways. (Tablet: later.) */
+.app{min-width:var(--viewport-min)}
+
+
+/* ==========================================================================
+   STATES — one behaviour for every interactive component
+   default → hover → pressed → keyboard focus → disabled (→ selected / loading)
+   The .is-* classes force a state (docs, or keeping a menu trigger "open").
+   ========================================================================== */
+.btn.is-hover,.icon-btn.is-hover{background:var(--state-hover)}
+.btn:active,.btn.is-pressed,.icon-btn:active,.icon-btn.is-pressed{background:var(--state-pressed)}
+.btn.primary.is-hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.primary:active,.btn.primary.is-pressed{background:var(--accent-pressed);border-color:var(--accent-pressed)}
+.btn.ghost.is-hover{background:var(--bg-elevated);color:var(--text)}
+.btn.ghost:active,.btn.ghost.is-pressed{background:var(--state-pressed);color:var(--text)}
+/* danger = destructive confirm (only inside a dialog) */
+.btn.danger{background:var(--status-review);border-color:var(--status-review);color:var(--on-accent)}
+.btn.danger:hover,.btn.danger.is-hover{filter:brightness(1.08)}
+.btn.danger:active,.btn.danger.is-pressed{filter:brightness(.92)}
+/* destructive START (e.g. "Delete injury" in a drawer footer, a row action): red text + icon, no fill.
+   Hover/focus brings in a red-tinted box with a red outline so it never reads as disabled.
+   It should open MeridianDialog.confirm({danger:true}); the solid .btn.danger is the confirm button. */
+.btn.ghost.danger{background:transparent;border-color:transparent;color:var(--status-review);filter:none}
+.btn.ghost.danger:hover,.btn.ghost.danger.is-hover{background:var(--status-review-bg);border-color:color-mix(in srgb,var(--status-review) 45%,transparent);color:var(--status-review);filter:none}
+.btn.ghost.danger:active,.btn.ghost.danger.is-pressed{background:color-mix(in srgb,var(--status-review) 22%,transparent);border-color:var(--status-review);color:var(--status-review);filter:none}
+.btn.ghost.danger:focus-visible,.btn.ghost.danger.is-focus{background:var(--status-review-bg);box-shadow:0 0 0 2px var(--bg-page),0 0 0 4px var(--status-review)}
+/* keyboard focus — the same blue ring everywhere (mouse clicks don't show it) */
+:is(.btn,.icon-btn,.nav-item,.tab,.fchip,.dd-btn,.dp-trigger,.rr-btn,.session-pill,.list-row,.link,.pg-btn,.cp-btn,.chip-btn,.dtable th.sortable,.t-act,.t-close):focus-visible,
+:is(.btn,.icon-btn,.nav-item,.tab,.fchip,.dd-btn,.dp-trigger,.rr-btn,.session-pill,.list-row,.link,.pg-btn,.cp-btn).is-focus{outline:none;box-shadow:var(--focus-ring)}
+.check input:focus-visible + .box,.radio input:focus-visible + .box,.switch input:focus-visible + .track{box-shadow:var(--focus-ring)}
+/* disabled — same look at 40%, no hover, not clickable */
+:is(.btn,.icon-btn,.nav-item,.tab,.fchip,.dd-btn,.dp-trigger,.rr-btn,.pg-btn,.cp-btn):is(:disabled,[aria-disabled="true"],.is-disabled){opacity:var(--disabled-opacity);cursor:not-allowed;pointer-events:none}
+/* nav / list hover forced */
+.nav-item.is-hover{color:var(--text-button)}
+.list-row.is-hover{background:var(--state-hover-subtle)}
+.fchip.is-hover{color:var(--text)}
+/* loading button — keeps its width, shows a spinner */
+.btn.loading{position:relative;color:transparent!important;pointer-events:none}
+.btn.loading > *{visibility:hidden}
+.btn.loading::after{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:50%;
+  border:2px solid var(--text-button);border-right-color:transparent;animation:ds-spin .7s linear infinite}
+.btn.primary.loading::after{border-color:var(--on-accent);border-right-color:transparent}
+/* inputs */
+.input,.select,.textarea{transition:border-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.input:hover,.select:hover,.textarea:hover,.input.is-hover{border-color:var(--pill-border)}
+/* text entry focus: NO blue stroke or glow (owner decision). Focus shows as the caret, which
+   blinks white → blue (CTA) → white → blue. Each blink of the caret is ~1s, so the colour swaps
+   every 1s on a 2s loop: the caret is visible in each half once, in alternating colours. */
+.input:focus,.select:focus,.textarea:focus,.input.is-focus{border-color:var(--border);box-shadow:none;outline:none}
+.input:hover:focus,.textarea:hover:focus{border-color:var(--pill-border)}
+.input:focus,.textarea:focus{animation:ds-caret 2s steps(1,end) infinite}
+@keyframes ds-caret{0%{caret-color:var(--caret-a)}50%{caret-color:var(--caret-b)}100%{caret-color:var(--caret-a)}}
+.input:disabled,.select:disabled,.textarea:disabled,.input.is-disabled{opacity:var(--disabled-opacity);cursor:not-allowed}
+.input[aria-invalid="true"],.textarea[aria-invalid="true"],.form-field.invalid .input,.form-field.invalid .textarea,.form-field.invalid .dd-btn{border-color:var(--border-error)}
+@keyframes ds-spin{to{transform:rotate(360deg)}}
+
+/* ==========================================================================
+   FORMS — field anatomy + checkbox / radio / switch / textarea
+   ========================================================================== */
+.form{display:flex;flex-direction:column;gap:var(--space-5)}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.form-field{display:flex;flex-direction:column;gap:var(--label-gap);min-width:0}
+.f-label{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--text)}
+.f-label .f-req{color:var(--status-review);margin-left:2px}
+.f-label .f-opt{color:var(--text-soft);font-weight:var(--weight-regular);margin-left:4px}
+.f-help{font-size:var(--text-xs);color:var(--text-soft)}
+.f-error{display:none;align-items:center;gap:var(--tight-gap);font-size:var(--text-xs);color:var(--status-review)}
+.f-error i.ph{font-size:var(--icon-sm)}
+.form-field.invalid .f-error{display:flex}
+.form-field.invalid .f-help{display:none}
+.textarea{width:100%;min-height:96px;padding:var(--space-3) var(--space-4);resize:vertical;font-family:var(--font);font-size:var(--text-sm);line-height:1.5;
+  color:var(--text);background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-md);outline:none}
+.textarea::placeholder{color:var(--text-soft)}
+.f-count{align-self:flex-end;font-size:var(--text-xs);color:var(--text-soft);margin-top:calc(var(--tight-gap) * -1)}
+
+/* checkbox + radio: <label class="check"><input type="checkbox"><span class="box"></span>Label</label> */
+.check,.radio{display:inline-flex;align-items:center;gap:var(--label-gap);font-size:var(--text-sm);color:var(--text);cursor:pointer;user-select:none}
+.check input,.radio input,.switch input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.check .box,.radio .box{flex:none;width:16px;height:16px;border:1.5px solid var(--pill-border);background:transparent;display:grid;place-items:center;
+  transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.check .box{border-radius:4px}
+.radio .box{border-radius:50%}
+.check:hover .box,.radio:hover .box{border-color:var(--text-soft)}
+.check input:checked + .box,.check input:indeterminate + .box{background:var(--accent);border-color:var(--accent)}
+.check input:checked + .box::after{content:"";width:10px;height:10px;background:var(--on-accent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.check input:indeterminate + .box::after{content:"";width:8px;height:2px;border-radius:1px;background:var(--on-accent)}
+.radio input:checked + .box{border-color:var(--accent)}
+.radio input:checked + .box::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.check:has(input:disabled),.radio:has(input:disabled),.switch:has(input:disabled){opacity:var(--disabled-opacity);cursor:not-allowed}
+.check .sub,.radio .sub,.switch .sub{display:block;font-size:var(--text-xs);color:var(--text-soft)}
+.choice-group{display:flex;flex-direction:column;gap:var(--stack-gap)}
+.choice-group.row{flex-direction:row;gap:var(--space-5)}
+
+/* switch: on/off that applies immediately (no Save button) */
+.switch{display:inline-flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm);color:var(--text);cursor:pointer;user-select:none}
+.switch .track{flex:none;position:relative;width:32px;height:18px;border-radius:var(--radius-pill);background:var(--bar-base);transition:background var(--dur) var(--ease)}
+.switch .track::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--text-muted);transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.switch:hover .track{background:var(--pill-border)}
+.switch input:checked + .track{background:var(--accent)}
+.switch input:checked + .track::after{transform:translateX(14px);background:var(--on-accent)}
+
+/* ==========================================================================
+   OVERLAYS — behaviour from overlay.js
+   Dialog + drawer are native <dialog>: focus is trapped, Esc closes, they sit on
+   the browser's top layer (no z-index fights).
+   ========================================================================== */
+dialog.dialog,dialog.drawer{padding:0;border:1px solid var(--border);background:var(--bg-surface);color:var(--text);box-shadow:var(--shadow-pop);font-family:var(--font)}
+dialog.dialog::backdrop,dialog.drawer::backdrop{background:var(--scrim)}
+dialog.dialog{width:440px;max-width:calc(100vw - 48px);max-height:calc(100vh - 96px);border-radius:var(--radius-lg);overflow:visible;flex-direction:column}  /* visible: dropdown/date-picker menus inside must not be clipped */
+dialog.dialog[open]{display:flex;animation:ds-pop var(--dur-slow) var(--ease-out)}
+dialog.dialog.sm{width:400px}
+dialog.dialog.lg{width:640px}
+dialog.dialog.xl{width:880px}
+.dlg-head{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-5) var(--space-5) 0}
+.dlg-head .dlg-title{flex:1;margin:0;font-size:var(--text-lg);font-weight:var(--weight-bold);color:var(--text)}
+.dlg-head .dlg-icon{flex:none;width:36px;height:36px;border-radius:var(--radius-md);display:grid;place-items:center;background:var(--bg-elevated);color:var(--text)}
+.dlg-head .dlg-icon i.ph{font-size:var(--icon-lg)}
+.dlg-head .dlg-icon.danger{background:var(--status-review-bg);color:var(--status-review)}
+.dlg-body{padding:var(--space-3) var(--space-5) var(--space-5);font-size:var(--text-base);color:var(--text-muted);line-height:1.5}
+.dlg-foot{display:flex;justify-content:flex-end;gap:var(--label-gap);padding:var(--space-4) var(--space-5);border-top:1px solid var(--separator)}
+.dlg-close{margin:-6px -6px 0 0}
+dialog.dialog.media{overflow:hidden}                       /* media lightbox clips the video to the corners */
+dialog.dialog.media .dlg-body{padding:0}
+dialog.dialog.scroll .dlg-body{overflow:auto}               /* long content: body scrolls (menus inside will clip — keep forms short) */
+@keyframes ds-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+
+dialog.drawer{margin:0 0 0 auto;width:440px;max-width:calc(100vw - 48px);height:100vh;max-height:100vh;border-width:0 0 0 1px;border-radius:0;flex-direction:column}
+dialog.drawer[open]{display:flex;animation:ds-slide var(--dur-slow) var(--ease-out)}
+dialog.drawer.lg{width:560px}
+.drw-head{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-5);border-bottom:1px solid var(--separator)}
+.drw-head .drw-title{flex:1;min-width:0;margin:0;font-size:var(--text-md);font-weight:var(--weight-bold)}
+.drw-head .drw-sub{display:block;font-size:var(--text-xs);color:var(--text-soft);font-weight:var(--weight-regular);margin-top:2px}
+.drw-body{flex:1;overflow:auto;padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-6)}
+.drw-foot{display:flex;justify-content:flex-end;gap:var(--label-gap);padding:var(--space-4) var(--space-5);border-top:1px solid var(--separator)}
+@keyframes ds-slide{from{transform:translateX(100%)}to{transform:none}}
+
+/* tooltip: add data-tip="text" to anything (data-tip-pos="bottom" to force below) */
+.tooltip{position:fixed;z-index:var(--z-tooltip);max-width:240px;padding:6px 10px;border-radius:var(--radius-sm);background:var(--bg-hover);border:1px solid var(--pill-border);
+  color:var(--text-highlight);font-size:var(--text-xs);font-weight:var(--weight-medium);line-height:1.4;box-shadow:var(--shadow-menu);pointer-events:none;
+  opacity:0;transform:translateY(2px);transition:opacity var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.tooltip.show{opacity:1;transform:none}
+.tooltip b{color:var(--text-strong)}
+
+/* popover: a small floating panel with real content (filters, a chart's detail) */
+.popover-wrap{position:relative;display:inline-flex}
+.popover{position:absolute;top:calc(100% + 8px);left:0;z-index:var(--z-menu);width:280px;padding:var(--card-pad);display:none;flex-direction:column;gap:var(--stack-gap);
+  background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-menu)}
+.popover.right{left:auto;right:0}
+.popover-wrap.open > .popover{display:flex;animation:ds-pop var(--dur) var(--ease-out)}
+.pop-title{font-size:var(--text-sm);font-weight:var(--weight-bold);color:var(--text)}
+.pop-foot{display:flex;justify-content:flex-end;gap:var(--label-gap);padding-top:var(--space-1)}
+
+/* ==========================================================================
+   FEEDBACK — loading · empty · inline alert
+   ========================================================================== */
+.spinner{display:inline-block;flex:none;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:ds-spin .7s linear infinite;color:var(--text-soft)}
+.spinner.lg{width:24px;height:24px;border-width:2.5px}
+.loading-row{display:inline-flex;align-items:center;gap:var(--label-gap);font-size:var(--text-sm);color:var(--text-soft)}
+
+.skeleton,.sk{position:relative;overflow:hidden;background:var(--bg-subtle);border-radius:var(--radius-sm)}
+.skeleton::after,.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent);animation:ds-shimmer 1.4s var(--ease) infinite}
+.sk-line{height:10px;width:100%}
+.sk-line.short{width:40%}.sk-line.mid{width:70%}
+.sk-title{height:16px;width:50%}
+.sk-block{height:120px;border-radius:var(--radius-md)}
+.sk-circle{width:32px;height:32px;border-radius:50%}
+.sk-thumb{width:58px;height:34px;border-radius:4px}
+@keyframes ds-shimmer{to{transform:translateX(100%)}}
+
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--label-gap);padding:var(--space-10) var(--space-6)}
+.empty .empty-ic{width:44px;height:44px;border-radius:var(--radius-md);display:grid;place-items:center;background:var(--bg-elevated);color:var(--text-muted);margin-bottom:var(--space-2)}
+.empty .empty-ic i.ph{font-size:var(--icon-xl)}
+.empty .empty-title{font-size:var(--text-md);font-weight:var(--weight-bold);color:var(--text)}
+.empty .empty-text{font-size:var(--text-sm);color:var(--text-soft);max-width:320px;line-height:1.5}
+.empty .empty-act{display:flex;gap:var(--label-gap);margin-top:var(--space-3)}
+.empty.sm{padding:var(--space-6) var(--space-4)}
+.empty.sm .empty-ic{width:36px;height:36px}
+
+.alert{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);border:1px solid var(--border);
+  background:var(--bg-surface);font-size:var(--text-sm);color:var(--text-muted);line-height:1.45}
+.alert > i.ph{flex:none;font-size:var(--icon-lg);margin-top:-1px}
+.alert .al-body{flex:1;min-width:0}
+.alert .al-title{display:block;color:var(--text);font-weight:var(--weight-semibold);margin-bottom:2px}
+.alert .al-act{flex:none;align-self:center;display:flex;gap:var(--label-gap)}
+.alert.info{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.alert.info > i.ph{color:var(--accent-text)}
+.alert.success{background:var(--status-plan-bg);border-color:color-mix(in srgb,var(--status-plan) 30%,transparent)}
+.alert.success > i.ph{color:var(--status-plan)}
+.alert.warning{background:var(--status-warning-bg);border-color:color-mix(in srgb,var(--status-warning) 30%,transparent)}
+.alert.warning > i.ph{color:var(--status-warning)}
+.alert.error{background:var(--status-review-bg);border-color:color-mix(in srgb,var(--status-review) 30%,transparent)}
+.alert.error > i.ph{color:var(--status-review)}
+
+/* ==========================================================================
+   DATA TABLE — <div class="table-wrap"><table class="dtable" data-sortable>…
+   ========================================================================== */
+.table-wrap{background:var(--bg-surface);border-radius:var(--radius-lg)}          /* no overflow clip: row menus/popovers can escape; header sticks to the page */
+.table-wrap.scroll{overflow:auto;max-height:var(--table-max-h,480px)}            /* own scroll area: header sticks inside; row menus near the bottom need .dd-menu.up */
+.dtable thead th:first-child{border-top-left-radius:var(--radius-lg)}
+.dtable thead th:last-child{border-top-right-radius:var(--radius-lg)}
+.table-wrap.outline{background:transparent;border:1px solid var(--separator)}
+.dtable{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--text-sm);color:var(--text)}
+.dtable th{position:sticky;top:0;z-index:var(--z-sticky);height:40px;padding:0 var(--space-3);text-align:left;white-space:nowrap;background:var(--bg-surface);
+  border-bottom:1px solid var(--separator);font-size:var(--text-eyebrow);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-soft)}
+.table-wrap.outline .dtable th{background:var(--bg-page)}
+.dtable td{height:52px;padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--separator);vertical-align:middle}
+.dtable tr > :first-child{padding-left:var(--space-4)}
+.dtable tr > :last-child{padding-right:var(--space-4)}
+.dtable tbody tr:last-child td{border-bottom:0}
+.dtable tbody tr{transition:background var(--dur-fast) var(--ease)}
+.dtable tbody tr:hover,.dtable tbody tr.is-hover{background:var(--state-hover-subtle)}
+.dtable tbody tr.selected{background:var(--accent-soft)}
+.dtable tbody tr.clickable{cursor:pointer}
+.dtable.compact td{height:40px}
+.dtable .num,.dtable th.num{text-align:right;font-variant-numeric:tabular-nums}
+.dtable .muted{color:var(--text-muted)}
+.dtable .col-check{width:40px}
+.dtable .col-act{width:44px;text-align:right}
+.dtable th.sortable{cursor:pointer;user-select:none}
+.dtable th.sortable:hover{color:var(--text)}
+.dtable th .sort-ic{display:inline-flex;margin-left:4px;font-size:var(--icon-sm);opacity:.35;vertical-align:-2px}
+.dtable th.sorted{color:var(--text)}
+.dtable th.sorted .sort-ic{opacity:1;color:var(--accent)}
+.cell-player{display:flex;align-items:center;gap:var(--space-3);min-width:0}
+.cell-player .pc-ava{flex:none;width:32px;height:32px;border-radius:var(--radius-sm);background:var(--bg-elevated);overflow:hidden;display:grid;place-items:center;font-size:var(--text-xs);font-weight:var(--weight-bold);color:var(--text-muted)}
+.cell-player .pc-ava img{width:100%;height:100%;object-fit:cover}
+.cell-player .pc-name{display:block;font-weight:var(--weight-semibold);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell-player .pc-sub{display:block;font-size:var(--text-xs);color:var(--text-soft)}
+.table-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) var(--space-4);border-top:1px solid var(--separator)}
+
+/* Pagination ------------------------------------------------------------- */
+.pagination{display:flex;align-items:center;gap:var(--tight-gap)}
+.pagination .pg-info{font-size:var(--text-xs);color:var(--text-soft);margin-right:var(--space-3);font-variant-numeric:tabular-nums}
+.pg-btn{appearance:none;min-width:var(--control-h-xs);height:var(--control-h-xs);padding:0 var(--space-2);border:0;border-radius:var(--radius-sm);background:transparent;
+  font-family:var(--font);font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text-soft);cursor:pointer;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.pg-btn:hover{background:var(--bg-elevated);color:var(--text)}
+.pg-btn.on{background:var(--state-selected);color:var(--text-button)}
+.pg-btn i.ph{font-size:var(--icon-md)}
+.pagination .pg-gap{color:var(--text-faint);padding:0 2px}
+
+/* ==========================================================================
+   PAGE PATTERNS — page header · filter bar
+   ========================================================================== */
+.page-head{display:flex;flex-direction:column;gap:var(--label-gap);margin-bottom:var(--header-gap)}
+.page-head .ph-row{display:flex;align-items:center;gap:var(--space-4)}
+.page-head .ph-title{flex:1;min-width:0;margin:0;font-size:var(--text-2xl);font-weight:var(--weight-bold);letter-spacing:-.01em;color:var(--text)}
+.page-head .ph-sub{font-size:var(--text-sm);color:var(--text-soft)}
+.page-head .ph-actions{display:flex;align-items:center;gap:var(--label-gap)}
+.back{display:inline-flex;align-items:center;gap:var(--tight-gap);align-self:flex-start;font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text-soft);text-decoration:none;cursor:pointer;border-radius:var(--radius-sm)}
+.back:hover{color:var(--text)}
+.back:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:var(--text-sm);color:var(--text-soft)}
+.crumbs a{color:var(--text-soft);text-decoration:none}
+.crumbs a:hover{color:var(--text)}
+.crumbs i.ph{font-size:var(--icon-sm);color:var(--text-faint)}
+.crumbs [aria-current]{color:var(--text)}
+
+.filter-bar{display:flex;align-items:center;gap:var(--label-gap);flex-wrap:wrap;margin-bottom:var(--grid-gap)}   /* 16px to the table / grid it filters */
+.filter-bar .field{width:240px}
+.filter-bar .fb-sep{width:1px;height:24px;background:var(--separator);margin:0 var(--space-1)}
+.filter-bar .fb-end{margin-left:auto;display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm);color:var(--text-soft)}
+.filter-bar .fb-clear{color:var(--accent);background:none;border:0;font:inherit;font-weight:var(--weight-medium);cursor:pointer;padding:0}
+
+/* ==========================================================================
+   CLIP PLAYER — <div class="clip-player" data-clip-player data-moments="3.2:Rep 1,…">
+   Behaviour from clip-player.js. Play buttons are CIRCULAR with a FILLED triangle.
+   ========================================================================== */
+.clip-player{position:relative;background:#000;border-radius:var(--radius-lg);overflow:hidden;color:#fff;user-select:none}
+.clip-player .cp-stage{position:relative;aspect-ratio:16/9;background:#000}
+.clip-player video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.cp-big{position:absolute;inset:0;margin:auto;width:56px;height:56px;border:0;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease),opacity var(--dur) var(--ease)}
+.cp-big:hover{transform:scale(1.06)}
+.cp-big::before{content:"";width:20px;height:22px;margin-left:4px;background:#0A0A0A;clip-path:polygon(0 0,100% 50%,0 100%)}
+.clip-player.playing .cp-big{opacity:0;pointer-events:none}
+.cp-bar{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3);background:var(--bg-surface);color:var(--text)}
+.cp-btn{appearance:none;flex:none;height:var(--control-h-xs);min-width:var(--control-h-xs);padding:0 6px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text);
+  font-family:var(--font);font-size:var(--text-xs);font-weight:var(--weight-semibold);cursor:pointer;display:inline-grid;place-items:center}
+.cp-btn:hover{background:var(--bg-elevated)}
+.cp-btn i.ph{font-size:var(--icon-lg)}
+.cp-play::before{content:"";width:10px;height:12px;margin-left:2px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.clip-player.playing .cp-play::before{width:10px;height:12px;margin-left:0;clip-path:none;background:linear-gradient(90deg,currentColor 35%,transparent 35% 65%,currentColor 65%)}
+.cp-time{flex:none;font-size:var(--text-xs);color:var(--text-muted);font-variant-numeric:tabular-nums;min-width:76px}
+.cp-track{position:relative;flex:1;height:20px;cursor:pointer;display:flex;align-items:center}
+.cp-track .cp-rail{position:relative;width:100%;height:4px;border-radius:2px;background:var(--track)}
+.cp-track .cp-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:var(--accent)}
+.cp-track .cp-knob{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.5);
+  transform:scale(0);transition:transform var(--dur-fast) var(--ease)}
+.cp-track:hover .cp-knob,.clip-player.scrubbing .cp-knob{transform:none}
+.cp-track .cp-mark{position:absolute;top:50%;width:3px;height:10px;margin:-5px 0 0 -1.5px;border-radius:1px;background:var(--marker);z-index:var(--z-raised)}
+.cp-moments{display:flex;flex-wrap:wrap;gap:6px;padding:0 var(--space-3) var(--space-3);background:var(--bg-surface)}
+.chip-btn{appearance:none;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border:1px solid var(--chip-border);border-radius:var(--radius-sm);background:transparent;
+  font-family:var(--font);font-size:var(--text-xs);font-weight:var(--weight-medium);color:var(--text-chip);cursor:pointer}
+.chip-btn:hover{color:var(--text);border-color:var(--pill-border)}
+.chip-btn.on{background:var(--bg-elevated);border-color:var(--bg-elevated);color:var(--text-button)}
+.chip-btn .t{color:var(--text-soft);font-variant-numeric:tabular-nums}
+.cp-caption{padding:var(--space-3) var(--space-3) var(--space-1);background:var(--bg-surface)}
+.cp-caption .cp-title{font-size:var(--text-md);font-weight:var(--weight-bold);color:var(--text)}
+.cp-caption .cp-meta{font-size:var(--text-xs);color:var(--text-soft);margin-top:2px}
+
+
+/* ==========================================================================
+   CHART HELPERS — shared chrome for every chart (rules: "Charts" in the style guide)
+   ========================================================================== */
+.chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--stack-gap)}
+.chart-head .chart-unit{font-size:var(--text-xs);color:var(--text-soft);font-weight:var(--weight-regular);text-transform:none;letter-spacing:0;margin-left:var(--tight-gap)}
+.legend.row{flex-direction:row;flex-wrap:wrap;gap:var(--space-4)}
+.legend-dot.series{background:var(--c,var(--accent));border-radius:3px}
+.barchart .bar.nodata .bar-col{background:transparent;border:1px dashed var(--chip-border);height:24px!important}
+.barchart .bar.nodata .bar-val{color:var(--text-faint)}
+.chart-note{font-size:var(--text-xs);color:var(--text-soft);margin-top:var(--stack-gap)}
